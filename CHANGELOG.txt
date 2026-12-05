@@ -1,0 +1,269 @@
+FFmpeg Forge - changelog (newest first)
+=======================================
+
+NEW IN 3.0.1.5 - UPSCALING MODELS, NO QUALITY LOSS, VIDEOS AND PICTURES ONLY
+  Right-click a video or a picture > "Convert with FFmpeg Forge" > codec or format > resolution,
+  then a second small window lists the upscaling models; the export starts as soon as one is chosen.
+  - FSR 1 (AMD FidelityFX Super Resolution), FSR 2 (temporal upscaling, videos), FSR 3 (temporal
+    upscaling + frame generation x2, videos; the frame generation runs on the CPU), NIS (NVIDIA
+    Image Scaling), SGSR (Snapdragon Game Super Resolution), Anime4K, EWA Lanczos Sharp, Lanczos,
+    Spline, Bicubic, Nearest neighbor: open-source implementations, run on the GPU (libplacebo,
+    Vulkan). FSR 2 / FSR 3 need the motion of a video, so they are offered for videos only.
+  - SeedVR2 1.4B (AI restoration, up to 4K): a 6-block distillation of SeedVR2 7B Sharp by
+    lvladikov (Apache-2.0, 2.9 GB, FP16), downloaded from Hugging Face on first use. Videos are
+    exported directly: FFmpeg makes a lossless copy SeedVR2 can read, then SeedVR2's restored frames
+    go straight into the final lossless GPU encode (no picture files, no intermediate video).
+    Needs an NVIDIA GPU (CUDA) and SeedVR2: if it is not installed yet, the Explorer menu offers to
+    install it on first use (about 4 GB, console window), then starts the conversion. The 1.4B model was trained and evaluated on still pictures: on videos, check a short
+    clip first (fine detail can flicker from frame to frame). Full log of the last run:
+    %TEMP%\FFmpegForge-SeedVR2-last.log
+  - The model is used for enlargements; reductions use EWA Lanczos. "Original size" has no model
+    step. The output name shows the model, e.g. "clip (4K UHD, H.265 10-bit, NIS).mp4".
+  - No quality loss: H.264 and H.265 (8 and 10-bit) are encoded mathematically lossless with NVIDIA
+    NVENC (AMD, Intel and Vulkan Video have no lossless mode: they are used at their best quality,
+    QP 0 / 1). FFV1, PNG 8 / 16-bit and WEBP (now lossless) are lossless. Formats with no lossless
+    mode use their best quality: Apple ProRes 422 HQ / 4444 XQ, H.266 (QP 0), JPEG (q 1, 4:4:4),
+    AVIF and WEBM (QP 0). HEIC is lossless with NVENC. Audio is lossless too: ALAC in MP4 / MOV,
+    FLAC in MKV, PCM 24-bit with ProRes (WEBM only allows Opus: 510 kb/s). GIF keeps 256 colours.
+    Lossless files are very large (several GB per minute in 4K). Lossless H.264 uses the
+    High 4:4:4 Predictive profile, which some players and TVs cannot play: H.265 lossless plays
+    in more places.
+  - "Web & sharing...": MP4 / MKV / MOV H.264 lossless, MP4 H.265 lossless, WEBM best quality, GIF.
+    "MP4 compressed for sharing" was removed.
+  - The Explorer menu is now for videos and pictures only: the audio menu and "Audio only..." were
+    removed. Audio files are converted in FFmpeg Forge itself.
+  - The progress window closes by itself when every file is converted ("Close when finished"
+    removed). It stays open when a conversion fails, to show the reason.
+
+NEW IN 3.0.1.5 - SIDE-BY-SIDE PREVIEW
+  The film-strip live preview is replaced by a plain preview window: the original picture on the
+  left, the output on the right, side by side, with the progress, timecode and time left on top.
+  It opens as soon as an export starts (option "Preview while exporting", VIDEO SETTINGS, on by
+  default). Videos: refreshed about once per second of video; the window closes by itself at the
+  end. Pictures (new): the original at once, the converted picture as soon as it is written; the
+  window stays open to compare.
+
+NEW IN 3.0.1.4 - GPU-ONLY QUICK CONVERT AND "UNINSTALL" ENTRY
+  - Videos and pictures converted from the Explorer menu are processed on the GPU only, with no
+    CPU fallback: resizing with libplacebo (FSR 1 for enlargements, EWA Lanczos for reductions)
+    and encoding with the GPU video encoder, chosen automatically in this order: NVIDIA NVENC,
+    AMD AMF, Intel Quick Sync, Vulkan Video.
+  - GPU encoders used: H.264 / H.265 8-bit and 10-bit (NVENC, AMF, Quick Sync, Vulkan Video),
+    ProRes 422 HQ / 4444 XQ and FFV1 (Vulkan compute, FFmpeg 9), AVIF (AV1 encoder), HEIC (HEVC
+    encoder), WEBM (VP9 on Intel Quick Sync, otherwise AV1).
+  - When no suitable GPU encoder is found, the conversion stops with a message saying what is
+    needed, instead of switching to the CPU.
+  - Requirements: an up-to-date graphics driver with Vulkan 1.3. H.264 10-bit needs an NVIDIA
+    RTX 50 series card. AVIF needs an AV1 encoder (NVIDIA RTX 40 or newer, AMD RX 7000 or newer,
+    Intel Arc). ProRes and FFV1 need Vulkan compute support.
+  - No GPU encoder exists for H.266, PNG, JPEG, WEBP pictures or GIF: these are resized on the
+    GPU, then the file is written by FFmpeg's own encoder (GIF keeps its palette processing).
+    Audio is never encoded on a GPU.
+  - The codecs and picture formats are now direct entries of the menu; clicking one opens a small
+    window to choose the resolution (Original size, 720p ... 22K). Windows shows at most about 16
+    entries per Explorer menu, submenus included: the former codec > resolution submenus went over
+    that limit and hid ProRes, FFV1 and other entries. When several files are selected, the
+    resolution is asked once for all of them. "Web & sharing..." and "Audio only..." work the same.
+  - New "Uninstall" entry at the bottom of each "Convert with FFmpeg Forge" submenu: it removes the
+    Explorer menu. "Explorer right-click menu" in FFmpeg Forge (DESTINATION section) unticks itself
+    automatically; tick it again to bring the menu back.
+
+NEW IN 3.0.1.4 - PICTURE FORMATS AND RESOLUTIONS IN THE EXPLORER MENU
+  Right-click a picture > "Convert with FFmpeg Forge" > format, then choose the resolution.
+  - Formats: PNG 8-bit, PNG 16-bit (48-bit RGB / 64-bit RGBA), JPEG, AVIF, WEBP, HEIC.
+    Transparency is kept by PNG and WEBP.
+  - Resolutions: original size, 720p, 1080p, 4K UHD, 8K, 16K and, with PNG, JPEG and AVIF,
+    22K. WEBP stops at 16K (16383 px limit of the format), HEIC at 16K.
+  - Pictures are fitted inside the frame without black bars (a 3:2 photo in 4K becomes
+    3240 x 2160). Enlargements use FSR 1 on the GPU, with stronger sharpening from 4K up, like
+    the videos.
+  - JPEG, WEBP and AVIF at quality 95, JPEG with full 4:4:4 colour; HEIC is HEVC (Main profile).
+  - HEIC files are written by FFmpeg Forge itself (FFmpeg has no HEIC writer). Windows needs the
+    "HEIF Image Extensions" and "HEVC Video Extensions" from the Microsoft Store to show them;
+    very large HEIC pictures (8K and more) may not open in every viewer.
+
+NEW IN 3.0.1.4 - MASTERING CODECS AND RESOLUTIONS IN THE EXPLORER MENU
+  Right-click a video > "Convert with FFmpeg Forge" > codec, then choose the resolution.
+  - Codecs: H.264 8-bit, H.264 10-bit, H.265 8-bit, H.265 10-bit, H.266 (VVC, 10-bit),
+    Apple ProRes 422 HQ, Apple ProRes 4444 XQ, FFV1 (lossless).
+  - Resolutions: original size, 720p, 1080p, 4K UHD (3840x2160), 8K (7680x4320),
+    16K (15360x8640) and, with ProRes, 22K (21504x12096: the largest 16:9 picture FFmpeg can
+    process).
+  - The picture is fitted into the exact frame (black bars when the aspect ratio differs, like a
+    Blu-ray). Enlargements use FSR 1 on the GPU (edge-directed upscaling + RCAS sharpening,
+    stronger from 4K).
+  - Quality settings for mastering: H.264 / H.265 constant quality 16 on the GPU encoder
+    (NVENC preset P7 with spatial and temporal AQ), H.266 QP 22, ProRes and FFV1 at their full
+    quality. Audio: AAC 320 kbps (MP4), PCM 24-bit (ProRes),
+    FLAC (FFV1).
+  - Output names show the choice, e.g. "clip (4K UHD, H.265 10-bit).mp4".
+  - The 3.0.1.3 presets are under "Web & sharing..." and "Audio only...".
+  - 8K and more need a lot of memory (16 GB of RAM or more for 16K, 32 GB or more for 22K) and
+    enough video memory on the GPU; some GPU encoders stop at 8K (they then report an error). Players for H.266, 16K and 22K are still rare.
+
+NEW IN 3.0.1.3 - QUICK CONVERT FROM THE EXPLORER RIGHT-CLICK MENU
+  Convert files without opening FFmpeg Forge: tick "Explorer right-click menu" once (DESTINATION
+  section), then right-click one or more video, audio or image files in Windows Explorer >
+  "Convert with FFmpeg Forge" and pick a preset. A small progress window converts them one after
+  the other and shows "Open folder" when it is done.
+  - Video: MP4 H.264 (plays everywhere), MP4 H.265 (smaller), MP4 compressed for sharing, MKV,
+    WEBM, MOV, GIF, MP3 or M4A (extract the audio).
+  - Audio: MP3 320 kbps, M4A AAC 256 kbps, FLAC, WAV 16-bit, OPUS, ALAC.
+  - Pictures: PNG, JPG, WEBP, AVIF.
+  - "Open in FFmpeg Forge..." opens the file in the full application.
+  The new files are written next to the originals (or in the destination folder chosen in
+  FFmpeg Forge), as "name.ext", "name (2).ext"... never over an existing file.
+  For your Windows account only, no administrator rights; untick the option (or use "Uninstall"
+  in the menu) to remove it.
+  On Windows 11 the entry is under "Show more options" (or Shift+F10). If you move the portable
+  folder, start FFmpeg Forge once from its new place and the menu follows it.
+  Command line: FFmpegForge.exe --register-shell / --unregister-shell.
+
+NEW IN 3.0.1.2 - ABOUT WINDOW
+  Click the FFmpeg Forge logo at the top left: version, copyright, licence and the notices of
+  every third-party component. The same notices are in THIRD-PARTY-NOTICES.txt.
+
+NEW IN 3.0.1.2 - SECURITY REVIEW
+  - The install scripts of the optional AI engines are now plain-text files in the installers
+    folder (no longer generated by the program). They download with curl.exe and tar.exe (built
+    into Windows 10 / 11) instead of PowerShell, use fixed versions, and check the SHA-256 of
+    release files. They need Windows 10 version 1803 or newer.
+  - FFmpegForge.exe is built with the official Microsoft C# compiler (Roslyn) in deterministic
+    mode: rebuilding the source gives a byte-identical file. It now carries an application manifest
+    (normal user rights, no elevation) and full version information. No obfuscation, no packer.
+  - ForgeRTX.exe and ForgeOptiX.exe are rebuilt reproducibly with version information and a manifest.
+  - FFmpeg and dovi_tool were checked byte for byte against their official releases.
+  - Windows tools (cmd, taskkill, explorer, notepad) are started by their full system path.
+  - Importing a Python script or TorchScript model as your own AI model now asks for confirmation.
+  - No telemetry, no personal data, no registry changes: see SECURITY.md. All features are unchanged.
+
+NEW IN 3.0.1.2 - KANDINSKY UPSCALER
+  VIDEO SETTINGS > Kandinsky Upscaler: Kandinsky 6.0 Video Super-Resolution by Kandinsky
+  Lab (MIT licence), a generative video upscaler that rebuilds detail and texture.
+  - Click "Install Kandinsky Upscaler" once: Python 3.12, PyTorch 2.10 CUDA 12.8, Triton for
+    Windows, the official kandinsky-6-sr package and the chosen model (Hugging Face) are
+    installed into Kandinsky\ next to FFmpegForge.exe (about 10 GB).
+  - Model: VSR 2.0 (2 steps, recommended), VSR 1.0 (2 steps) or the VSR 1.0 teacher (slower).
+  - Upscale factor x2, x2.25 or x4 (8K maximum).
+  - Clip length 121, 81 or 49 frames: the video is processed in clips that overlap by
+    8 frames and are cross-faded. Shorter clips and "Low VRAM" use less video memory.
+  - Needs an NVIDIA GPU; 24 GB of VRAM or more is advised. Slow: about 40 s per 5 s of
+    768x512 video at x2 on an H100. Runs after the denoisers and the deblurring, before the
+    encode; the frame rate and the audio are kept. Videos only.
+
+NEW IN 3.0.1.1 - MONKEY'S AUDIO (.APE) AND MLP OUTPUT
+  AUDIO category, three new output formats:
+  - APE - Monkey's Audio (lossless, Hi-Res). FFmpeg reads .ape but has no APE encoder
+    (there is no "-c:a apes" in FFmpeg), so FFmpeg Forge decodes with FFmpeg (16 / 24-bit
+    kept, any sample rate) and encodes with the official Monkey's Audio encoder MAC.exe.
+    AUDIO SETTINGS > APE compression: Fast, Normal, High, Extra High (default) or Insane.
+    The source tags and the cover art are written as an APEv2 tag (Cover Art (Front)).
+    MAC.exe is not included: install Monkey's Audio (free, BSD licence) with "Download
+    Monkey's Audio" (monkeysaudio.com). It is found automatically in Program Files, in a
+    MonkeysAudio\ folder next to FFmpegForge.exe, or choose it with "Monkey's Audio encoder...".
+  - MLP - Meridian Lossless Packing (raw .mlp): the DVD-Audio codec, FFmpeg's experimental
+    encoder (-c:a mlp -strict experimental). 16 / 24-bit, 44.1 to 192 kHz, up to 5.1.
+    Other rates and layouts are converted automatically. A raw .mlp has no tags or cover.
+  - MKA - MLP in Matroska (tags + cover): the same MLP stream in a Matroska audio file,
+    with the source tags and the cover art (Matroska attachment cover.jpg / cover.png).
+
+NEW IN 3.0.1 - OPTIX DENOISER
+  VIDEO SETTINGS > OptiX Denoiser: NVIDIA's OptiX AI denoiser (the denoiser of 3D renderers)
+  on your NVIDIA GPU, run by ForgeOptiX.exe. The OptiX runtime is part of the NVIDIA driver:
+  nothing to install. Strength 0-100 % (100 % = fully denoised; 60-80 % usually looks the
+  most natural on camera footage). Runs first, before the AI Denoiser, Deblurring and the
+  upscalers; the audio is kept. Videos only. See LICENSE-OptiX.txt.
+
+NEW IN 3.0.1 - OPTIPULSAR BUILT IN, FOCUSPULSAR
+  AI Upscale models: VisionNext, RazorNext and OptiPulsar. Lucid, Lucid 2 and the
+  ClearMagnetar denoiser of 3.0 have been removed.
+  - OptiPulsar (AI Upscale) is NERVE by Philip Hofmann (Apache-2.0). Engine "Built-in":
+    click "Install OptiPulsar model..." once (Python 3.12, PyTorch CUDA and the official
+    NERVE x2 / x4 weights into OptiPulsar\ next to FFmpegForge.exe, about 3 GB). No Visual
+    Enhancer needed. x1 / x2 / x4 / x8, GPU (CUDA) or CPU, videos streamed with one single
+    encode. Engine "Visual Enhancer" is still available (VE_CLI.exe).
+  - Deblurring (FocusPulsar) runs through your Visual Enhancer installation (VE_CLI.exe):
+    choose its folder once with "Visual Enhancer folder..." and download the model in
+    Visual Enhancer (Models tab). FFmpeg Forge writes a Visual Enhancer preset for it; to
+    use your own, export one from Visual Enhancer and save it as VE-presets\focuspulsar.json.
+
+NEW IN 3.0 - NEW DESIGN
+  New interface: graphite design with cyan / indigo accents, compact header with the
+  conversion WORKFLOW (Decode, Denoise, Deblur, Upscale, HDR, Encode lit when active),
+  workflow stage cards with an on / off switch in their header, new drop zone, new
+  Deblurring section.
+
+NEW IN 2.4.1 - LTX 2.5 UPSCALE (WANGP VIDEO POSTPROCESSING)
+  LTX 2.5 Upscale, in VIDEO SETTINGS and IMAGE SETTINGS. It runs Lightricks' LTX-2.5
+  22B model through WanGP's Video Postprocessing (github.com/deepbeepmeep/WanGP):
+  - LTX 2.5 Pixel Spatial Upscaler: generative x2 upscale, stable from frame to frame.
+  - LTX 2.5 Detail Refiner: rebuilds texture, edges and grain in soft or compressed
+    video, x1 (detail only), x1.5 or x2, tiled up to 8K, with a style prompt.
+  Memory profile (WanGP 1 to 5), attention backend and seed are adjustable.
+  Click "Install WanGP (LTX 2.5)..." once: it installs the official WanGP code,
+  Python 3.11 and PyTorch 2.10 CUDA 13.0 into WanGP\ next to FFmpegForge.exe (several
+  GB), or choose an existing WanGP folder with "WanGP folder...". The LTX 2.5 model
+  files (tens of GB) are downloaded by WanGP on the first conversion.
+  Pictures are turned into a short still clip, processed, and the middle frame is
+  kept. Needs an NVIDIA GPU (CUDA); 16 GB VRAM and 32 GB RAM or more recommended.
+
+NEW IN 2.4.0 - CINEMA FILM-STRIP LIVE PREVIEW
+  The live preview window opened by CONVERT has a new design: the picture runs on a
+  35 mm film strip with sprocket holes, edge printing and frame numbers. The current
+  frame sits in the gate with the before / after slider (or ORIGINAL and FINAL as two
+  frames side by side, Space key), the previous frames slide away to the left with a
+  short animation, and the header shows a REC light, the timecode, the progress and
+  the remaining time of the file being converted.
+
+NEW IN 2.3.0 - RIP DVD / BLU-RAY
+  Button "Rip DVD/BD" (toolbar). Source: a disc drive, a VIDEO_TS / BDMV folder or an
+  ISO image. "Read disc" lists the titles (DVD) or playlists (Blu-ray) with duration,
+  chapters, audio tracks and subtitles (with their languages); the longest one is ticked.
+  Tick the titles and the audio / subtitle tracks you want, then choose:
+  - Format: MKV (keeps everything), MP4, MOV, WebM, or audio only (FLAC, MP3, M4A,
+    WAV, MKA).
+  - Video: Copy (original quality, no re-encoding), H.264, H.265 (10-bit), AV1
+    (SVT-AV1), or NVIDIA NVENC H.264 / H.265 / AV1. Quality, speed, maximum resolution
+    (1080p / 720p / 576p / 480p) and deinterlacing (automatic for DVDs).
+  - Audio: Copy, AAC, AC-3, E-AC-3, FLAC, Opus or MP3, bitrate, downmix to stereo.
+  - Subtitles: keep them (MKV), none, or burn one into the picture.
+  - Chapters are kept. The ripped files can be added to the list for further
+    conversion / AI upscaling (RazorNext, VisionNext...).
+  Uses the FFmpeg in bin\ (dvdvideo demuxer, libbluray). Copy-protected discs
+  (CSS, AACS, BD+) are not supported and are reported as such: FFmpeg Forge rips your
+  own videos, home-made discs and discs without copy protection.
+
+NEW IN 2.2.0 - RAZORNEXT (AI upscale, video and image)
+  The AI UPSCALE section (formerly "Upscale VisionNext") now has a Model choice:
+  VisionNext or RazorNext. RazorNext is RelayVSR (Apache-2.0), a real-world VIDEO
+  super-resolution model: native x4, Wan keyframes + a fast decoder for the frames in
+  between, so the detail stays stable from frame to frame. Pictures work too.
+  - Built-in engine: click "Install RazorNext model..." once. Python 3.12, PyTorch 2.10
+    CUDA 12.8, the RelayVSR code (github.com/kopperx/RelayVSR) and its two checkpoints
+    (huggingface.co/kopper/RelayVSR) go into RazorNext\ next to FFmpegForge.exe
+    (about 15 GB). Factors x1 / x2 / x3 / x4 (x1-x3 = x4 result resized down).
+    NVIDIA GPU, 16-24 GB VRAM recommended; keep sources at 1080p or less.
+    Triton for Windows is installed when possible (faster); otherwise exact PyTorch
+    attention is used (same result, slower).
+  - Visual Enhancer engine: uses VE_CLI.exe --engine razornext (x1 / x2 / x4 / x8) with a
+    selectable GPU memory budget (Automatic, Unlimited, 12, 8, 6 GB).
+
+UPSCALE VISIONNEXT (AI upscale)
+  Built in, no Visual Enhancer needed: click "Install VisionNext model..." once.
+  FFmpeg Forge installs VisionNext's model (VOSR 2.0, Apache-2.0), Python and PyTorch
+  into VisionNext\ next to FFmpegForge.exe (about 10 GB). Tick GPU (NVIDIA CUDA, very fast)
+  or CPU (slower). Videos are streamed straight to the final encoder (no picture files).
+  You can also choose the "Visual Enhancer" engine to use your Visual Enhancer install.
+  Options: upscale factor x1 / x2, tile size 256 / 512.
+AI Denoiser models (HAT-L, DAT, SPAN): extract FFmpegForge-2.0.0-Denoiser-Models.rar here (models\ folder next to FFmpegForge.exe).
+
+DEINTERLACING (QTGMC)
+  Video settings > Deinterlacing: Off, QTGMC double rate (25i -> 50p, 29.97i -> 59.94p)
+  or QTGMC same rate (25i -> 25p). Field order: Auto, or force TFF / BFF.
+  Click "Install QTGMC (VapourSynth)..." once: Python 3.12, VapourSynth R81, vsjetpack
+  (QTempGaussMC) and its plugins go into QTGMC\ next to FFmpegForge.exe (about 150 MB).
+  Until then FFmpeg's bwdif deinterlacer is used. Only interlaced videos are processed.
+
+SDR -> HDR (Video and Image settings)
+  HDR10 (PQ, BT.2020, 10-bit) or Dolby Vision 8.1 (HDR10 base + dynamic metadata measured on every frame).
+  Dolby Vision uses dovi_tool.exe (MIT licence, next to FFmpegForge.exe). Pictures: PNG 16-bit or AVIF 10-bit.

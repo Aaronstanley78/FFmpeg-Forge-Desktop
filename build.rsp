@@ -1,0 +1,33 @@
+# FFmpeg Forge - compiler options shared by build.sh (Linux / macOS) and build.ps1 / build.bat (Windows).
+# Plain C# 5 / .NET Framework 4.5, no obfuscation, no packer, no post-processing of the executable.
+-nologo
+-target:winexe
+-platform:anycpu
+-optimize+
+-debug-
+-langversion:5
+-warn:4
+-utf8output
+-win32icon:src/app.ico
+-win32manifest:src/app.manifest
+-resource:shaders/FSR.glsl,FSR.glsl
+-resource:shaders/NIS.glsl,NIS.glsl
+-resource:shaders/SGSR.glsl,SGSR.glsl
+-resource:shaders/Anime4K.glsl,Anime4K.glsl
+-resource:shaders/OptiScaler.glsl,OptiScaler.glsl
+-resource:shaders/FSR2.glsl,FSR2.glsl
+-resource:src/hrir_ircam.bin,hrir_ircam.bin
+-resource:aidenoise/forge_ai_denoise.py,forge_ai_denoise.py
+-resource:aidenoise/network_scunet.py,network_scunet.py
+-resource:aidenoise/LICENSE-SCUNet.txt,LICENSE-SCUNet.txt
+-resource:aidenoise/forge_visionnext.py,forge_visionnext.py
+-resource:aidenoise/forge_custom_ai.py,forge_custom_ai.py
+-resource:aidenoise/forge_razornext.py,forge_razornext.py
+-resource:aidenoise/forge_ltx25.py,forge_ltx25.py
+-resource:aidenoise/forge_optipulsar.py,forge_optipulsar.py
+-resource:aidenoise/forge_kandinsky.py,forge_kandinsky.py
+-resource:aidenoise/forge_seedvr2_stream.py,forge_seedvr2_stream.py
+-resource:qtgmc/forge_qtgmc.py,forge_qtgmc.py
+-resource:art/header.jpg,header.jpg
+-resource:art/drop.jpg,drop.jpg
+-recurse:src/*.cs

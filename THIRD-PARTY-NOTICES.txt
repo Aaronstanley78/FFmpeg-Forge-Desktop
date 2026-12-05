@@ -1,0 +1,35 @@
+FFmpeg Forge 3.0.1.5 - Universal video, audio and image converter
+Copyright © 2026 FFmpeg Forge contributors. Free software under the GNU General Public License v3 (LICENSE-GPL-3.0.txt). The complete source code is in the Source folder.
+This program comes with ABSOLUTELY NO WARRANTY.
+
+Third-party components included:
+  - FFmpeg 9.0.2 (ffmpeg, ffprobe, ffplay)  [GNU GPL v3]
+      FFmpeg developers, ffmpeg.org. Windows build by Gyan Doshi (gyan.dev). Licence and build details: FFmpeg\LICENSE.txt, FFmpeg\README.txt
+  - dovi_tool 2.3.1  [MIT]
+      quietvoid, github.com/quietvoid/dovi_tool. LICENSE-dovi_tool.txt
+  - AMD FidelityFX Super Resolution 1.0 (FSR shader port)  [MIT]
+      Advanced Micro Devices, Inc. SHADER_LICENSES.txt
+  - NVIDIA Image Scaling SDK 1.0.3 (NIS shader port)  [MIT]
+      NVIDIA Corporation & affiliates. SHADER_LICENSES.txt
+  - Snapdragon Game Super Resolution 1 (SGSR shader port)  [BSD-3-Clause]
+      Qualcomm Innovation Center, Inc. SHADER_LICENSES.txt
+  - Anime4K v4  [MIT]
+      bloc97. SHADER_LICENSES.txt
+  - OptiScaler RCAS / Output Scaling shaders (port)  [GNU GPL v3]
+      OptiScaler contributors. SHADER_LICENSES.txt
+  - IRCAM LISTEN HRTF database (as redistributed in WebKit)  [BSD-style]
+      IRCAM / AKG; Google Inc. SHADER_LICENSES.txt
+  - SCUNet network definition  [Apache-2.0]
+      Kai Zhang et al., github.com/cszn/SCUNet. Source\aidenoise\LICENSE-SCUNet.txt
+  - NVIDIA OptiX SDK headers (ForgeOptiX.exe)  [NVIDIA SDK licence]
+      NVIDIA Corporation. LICENSE-OptiX.txt
+
+Downloaded only when you install an optional engine, under their own licences:
+  - uv, Python, PyTorch, NumPy and other Python packages  [their own licences (MIT, Apache-2.0, BSD, PSF)]
+  - SCUNet model, NERVE (OptiPulsar), VOSR (VisionNext), RelayVSR (RazorNext)  [Apache-2.0 / their own licences]
+  - SeedVR2, WanGP / LTX 2.5, Kandinsky 6.0 VSR, spandrel, VapourSynth / vsjetpack  [their own licences]
+  - SeedVR2 1.4B (lvladikov/SeedVR2-1.4B, distillation of ByteDance-Seed SeedVR2 7B), downloaded from Hugging Face
+    on first use by the Explorer menu  [Apache-2.0; the terms of SeedVR2 7B also apply]
+  - Monkey's Audio (MAC.exe), Visual Enhancer (VE_CLI.exe)  [your own installation, under its own licence]
+
+All trademarks (NVIDIA, RTX, OptiX, DLSS, AMD, FidelityFX, Dolby, Dolby Vision, Dolby Atmos, DTS, Snapdragon, Windows...) belong to their owners and are used only to name the technologies FFmpeg Forge works with.
