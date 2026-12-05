@@ -9,6 +9,11 @@ from the Windows Explorer right-click menu.
 Current version: **3.0.1.5**. Portable: nothing to install, nothing written to the registry unless you turn on the
 Explorer menu.
 
+![FFmpeg Forge main window](docs/images/main-window.png)
+
+*Drop files or whole folders, pick VIDEO, AUDIO or IMAGE and the output format, and convert. FFmpeg Forge reads every
+format and encoder of your FFmpeg build and suggests a better compression when a file allows it.*
+
 ## Features
 
 ### Conversion
@@ -30,6 +35,9 @@ run through FFmpeg's libplacebo filter (Vulkan).
 ### Optional AI engines
 Installed on demand from FFmpeg Forge, with plain-text scripts in the `installers` folder that you can read first.
 None of them is bundled.
+
+![AI engines in the settings panel](docs/images/ai-engines.png)
+
 - NVIDIA RTX Video (super resolution, TrueHDR) and NVIDIA OptiX denoiser
 - SeedVR2 (3B, 7B and the 1.4B distilled model), LTX 2.5 Upscale, Kandinsky VSR
 - AI Denoiser (SCUNet), RazorNext, VisionNext, OptiPulsar / FocusPulsar
@@ -48,8 +56,19 @@ Processing runs on the GPU with no quality loss: H.264, H.265 and HEIC are lossl
 WEBP are lossless; formats with no lossless mode (ProRes, H.266, JPEG, AVIF) use their best quality; audio is lossless
 (ALAC / FLAC). The menu is added for your Windows account only; the **Uninstall** entry at the bottom removes it.
 
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/explorer-resolution.png" alt="Choosing the resolution" width="300"><br><sub>After the codec: the resolution</sub></td>
+    <td align="center" valign="top"><img src="docs/images/explorer-models.png" alt="Choosing the upscaling model" width="390"><br><sub>Then the upscaling model; the export starts at once</sub></td>
+  </tr>
+</table>
+
 ### Preview
-While exporting, a preview window shows the original on the left and the output on the right.
+As soon as an export starts, a preview window shows the original on the left and the output on the right, with the
+progress and the time left. Videos are refreshed about once per second of video; pictures show the result as soon as
+it is written.
+
+![Side-by-side preview](docs/images/preview.png)
 
 ## Requirements
 - Windows 10 or 11, 64-bit, .NET Framework 4.x (built into Windows)
@@ -88,6 +107,7 @@ The release package adds FFmpeg 9.0.2 (gyan.dev full build) in `bin`, dovi_tool 
 | `installers/` | plain-text install scripts of the optional engines |
 | `rtxhelper/`, `optixhelper/`, `helpers-res/` | NVIDIA RTX Video and OptiX helpers (C / C++) |
 | `art/` | interface artwork |
+| `docs/images/` | screenshots used in this README |
 | `build.*` | build scripts and compiler options |
 | `SECURITY.md` | what the program does on your computer |
 | `USER-GUIDE.txt` | how to use the main window |
