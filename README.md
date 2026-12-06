@@ -55,9 +55,6 @@ lab, a node-based pipeline editor, a toolbox of 50 tools, quality control and op
 The **new 4.1 interface** (navigation bar, midnight blue design) is one click away: Tools > "Switch to the new 4.1
 interface". The classic interface stays the default.
 
-<p align="center">
-  <img src="docs/screenshots/main_modern.png" alt="New 4.1 interface with the navigation bar" width="100%">
-</p>
 
 ### Restoration Studio
 
