@@ -9,6 +9,8 @@
 -warn:4
 -utf8output
 -win32icon:src/app.ico
+-resource:src/app41.ico,app41.ico
+-resource:src/app.ico,app.ico
 -win32manifest:src/app.manifest
 -resource:shaders/FSR.glsl,FSR.glsl
 -resource:shaders/NIS.glsl,NIS.glsl
@@ -22,6 +24,22 @@
 -resource:aidenoise/LICENSE-SCUNet.txt,LICENSE-SCUNet.txt
 -resource:aidenoise/forge_visionnext.py,forge_visionnext.py
 -resource:aidenoise/forge_custom_ai.py,forge_custom_ai.py
+-resource:aidenoise/forge_vsr_arch.py,forge_vsr_arch.py
+-resource:aidenoise/forge_interp.py,forge_interp.py
+"-resource:aidenoise/library/BasicVSR++ x4 - temporal video upscale (REDS).py,lib:BasicVSR++ x4 - temporal video upscale (REDS).py"
+"-resource:aidenoise/library/BasicVSR++ x1 - compressed video restoration (NTIRE 2021).py,lib:BasicVSR++ x1 - compressed video restoration (NTIRE 2021).py"
+"-resource:aidenoise/library/RealBasicVSR x4 - degraded video restoration and upscale.py,lib:RealBasicVSR x4 - degraded video restoration and upscale.py"
+-resource:aidenoise/forge_restore.py,forge_restore.py
+-resource:aidenoise/forge_demucs.py,forge_demucs.py
+-resource:aidenoise/forge_ocio.py,forge_ocio.py
+-resource:aidenoise/forge_wpe.py,forge_wpe.py
+-resource:aidenoise/forge_audiosr.py,forge_audiosr.py
+-resource:aidenoise/forge_clap.py,forge_clap.py
+-resource:aidenoise/forge_vision.py,forge_vision.py
+-resource:aidenoise/forge_media.py,forge_media.py
+-resource:aidenoise/forge_vpy.py,forge_vpy.py
+-resource:aidenoise/forge_pynode.py,forge_pynode.py
+
 -resource:aidenoise/forge_razornext.py,forge_razornext.py
 -resource:aidenoise/forge_ltx25.py,forge_ltx25.py
 -resource:aidenoise/forge_optipulsar.py,forge_optipulsar.py

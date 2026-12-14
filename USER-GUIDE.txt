@@ -9,8 +9,64 @@ HOW TO USE
  2. Pick VIDEO, AUDIO or IMAGE, then the output format.
  3. Adjust settings if needed (codec, quality, resolution, bitrate, trim…).
  4. Add filters if you want (see below).
- 5. Click CONVERT. Files are written next to the originals (or into the chosen
+ 5. Click Convert. Files are written next to the originals (or into the chosen
     folder). Originals are never overwritten: "name (2).mp4" if the name exists.
+
+FORGE AUTOPILOT, RESTORATION STUDIO, AI MODELS (4.1)
+  AutoPilot (header button or Tools): analyses the selected video and proposes the
+  restoration pipeline; untick steps, then "Apply to the settings" or "Apply and convert".
+  Restoration Studio (right panel): pick the source type (VHS, DVD, Super 8, old film,
+  anime, smartphone, heavily compressed); the treatments are ticked for you.
+  AI Models (header button or Tools): install / uninstall every optional AI engine.
+  Interface: the classic design is the default; Tools > "Switch to the new 4.1 interface".
+
+DEMUCS REMIX AND RESTORATION STUDIO (4.1)
+  Tools > Audio separation: "Remix in 7.1" or "Remix in 7.1.6" places the separated
+  stems in a multichannel mix. Tools > Restoration Studio opens the restoration
+  window with a before / after preview.
+
+FORGE PIPELINE STUDIO (4.1)
+  Tools > Forge Pipeline Studio: build a graph of nodes (FFmpeg filters, QTGMC,
+  SeedVR2, Restoration, AI, RIFE, Color Studio, Audio Lab, Python…), add files,
+  Run. Templates ▾ for ready-made pipelines; right-click the canvas to add nodes;
+  drag from the bottom port of a node to the top port of the next one.
+
+FORGE AUTOPILOT FROM THE EXPLORER (4.1)
+  Right-click a video > Convert with FFmpeg Forge > Forge AutoPilot: the video
+  is analysed and AutoPilot proposes the treatments; "Apply and convert".
+
+FORGE TOOLBOX (4.1)
+  Tools > Forge Toolbox (or "Toolbox" in the left bar): 50 tools in one window.
+  Pick a tool on the left, add files (or "From the queue"), set the options, Run.
+  Results appear at the bottom right: Open, Show in folder, Add to the queue.
+  Some tools open their own window (chroma key, masks, multitrack editor, chapter
+  and metadata editors, benchmark, servers, plugins, presets). AI tools need the
+  AI runtime and "Vision tools" (AI Models).
+  SMART PROCESSING (VIDEO): black bars, duplicate frames, resumable encoding for
+  the whole queue. Command line: forge help (forge.cmd next to FFmpegForge.exe).
+
+COLOR STUDIO AND AUDIO LAB (4.1)
+  COLOR GRADING > Open Color Studio: wheels, curves, HSL, LUTs, colour management /
+  ACES / OpenColorIO, colour match, HDR; build up to 4 grades (A-D), compare them,
+  click "Use this grade". "Grade used" chooses the one applied to the export.
+  AUDIO LAB: tick the treatments (noise, dereverb, declip, declick, vinyl, EQ,
+  compressor, AudioSR, AI upmix); "Audio Lab…" opens the EQ, spectrogram, phase and
+  CLAP analysis. Missing engines are installed from AI Models.
+
+THE 4.1 WINDOW (new design)
+  Left: the navigation bar (Convert, Compress, Edit Video, Edit Audio, Extract,
+  Merge / Cut, Batch Processing, Tools, Settings, About). Top: the workflow and the
+  FFmpeg status. Right: Output Format (with the Optimized compression switch),
+  Video Settings (open "Advanced settings" for everything else), AviSynth and the
+  other sections.
+
+AVISYNTH
+  AviSynth section > Import .avs... and tick "Apply an AviSynth script to the
+  videos". Put %SOURCE% where the file path goes, e.g.
+      LWLibavVideoSource("%SOURCE%")
+      QTGMC(Preset="Slower")
+  or leave it out (each file is opened first, your script continues from it).
+  The sound comes from the original file. Needs AviSynth+ 64-bit installed.
 
 FORMATS & CODECS
  - Every output format of your FFmpeg build is listed: tuned presets first, then
@@ -161,5 +217,7 @@ TIPS
  - Right-click a file: open result, show in Explorer…
 
 REBUILD (optional): FFmpegForge\build.bat (C# compiler included with Windows).
+REBUILD THE RUST ENGINE (optional): Source\engine\build_engine.bat (needs Rust from rustup.rs), or
+build_engine.sh x64 / arm64 on Linux (reproducible, see the script).
 Settings are stored in %APPDATA%\FFmpegForge\settings.ini
 

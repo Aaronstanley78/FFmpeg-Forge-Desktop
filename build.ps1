@@ -21,8 +21,12 @@ $csc = Get-ChildItem (Join-Path (Split-Path $dotnet) "sdk\*\Roslyn\bincore\csc.d
 Write-Host "Compiler  : $($csc.FullName)"
 & $dotnet $csc.FullName -version
 Write-Host "References: $Refs"
-$r = @("mscorlib", "System", "System.Core", "System.Drawing", "System.Windows.Forms") | ForEach-Object { "-r:$Refs\$_.dll" }
+$r = @("mscorlib", "System", "System.Core", "System.Drawing", "System.Windows.Forms", "System.Xml") | ForEach-Object { "-r:$Refs\$_.dll" }
 & $dotnet $csc.FullName -noconfig "@build.rsp" -deterministic+ "-pathmap:$PSScriptRoot=/FFmpegForge/Source" -nostdlib+ @r "-out:$Out"
+# 4.2: ForgeDownloader.exe, next to FFmpegForge.exe
+$dl = Join-Path (Split-Path $Out -Parent) "ForgeDownloader.exe"
+$rd = @("mscorlib", "System", "System.Windows.Forms") | ForEach-Object { "-r:$Refs\$_.dll" }
+& $dotnet $csc.FullName -noconfig "@downloader.rsp" -deterministic+ "-pathmap:$PSScriptRoot=/FFmpegForge/Source" -nostdlib+ @rd "-r:$Out" "-out:$dl"
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 Write-Host "OK: $Out"
 (Get-FileHash $Out -Algorithm SHA256).Hash

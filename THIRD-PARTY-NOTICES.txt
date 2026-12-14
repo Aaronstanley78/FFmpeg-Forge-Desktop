@@ -1,10 +1,16 @@
-FFmpeg Forge 3.0.1.5 - Universal video, audio and image converter
+FFmpeg Forge 4.2 - Universal video, audio and image converter
 Copyright © 2026 FFmpeg Forge contributors. Free software under the GNU General Public License v3 (LICENSE-GPL-3.0.txt). The complete source code is in the Source folder.
 This program comes with ABSOLUTELY NO WARRANTY.
 
 Third-party components included:
-  - FFmpeg 9.0.2 (ffmpeg, ffprobe, ffplay)  [GNU GPL v3]
+  - FFmpeg 9.1 (ffmpeg, ffprobe, ffplay)  [GNU GPL v3]
       FFmpeg developers, ffmpeg.org. Windows build by Gyan Doshi (gyan.dev). Licence and build details: FFmpeg\LICENSE.txt, FFmpeg\README.txt
+  - forge-engine 4.2 (bin\forge-engine.exe), the process engine written in Rust  [GNU GPL v3, part of FFmpeg Forge]
+      Source in Source\engine. Includes the Rust standard library (The Rust Project Developers, MIT or Apache-2.0) and the
+      mingw-w64 runtime (ZPL / public domain); the ARM64 build also LLVM libunwind (Apache-2.0 WITH LLVM-exception).
+      bin\LICENSE-forge-engine.txt
+  - libmpv (mpv v0.42.0-269-gafd386480), the Forge Player engine  [GNU GPL v2 or later]
+      mpv developers, mpv.io. Windows build by zhongfly (github.com/zhongfly/mpv-winbuild). bin\mpv\LICENSE-mpv.txt, bin\mpv\README-mpv.txt
   - dovi_tool 2.3.1  [MIT]
       quietvoid, github.com/quietvoid/dovi_tool. LICENSE-dovi_tool.txt
   - AMD FidelityFX Super Resolution 1.0 (FSR shader port)  [MIT]
@@ -33,3 +39,33 @@ Downloaded only when you install an optional engine, under their own licences:
   - Monkey's Audio (MAC.exe), Visual Enhancer (VE_CLI.exe)  [your own installation, under its own licence]
 
 All trademarks (NVIDIA, RTX, OptiX, DLSS, AMD, FidelityFX, Dolby, Dolby Vision, Dolby Atmos, DTS, Snapdragon, Windows...) belong to their owners and are used only to name the technologies FFmpeg Forge works with.
+
+Optional AI engines added in 4.1 (not included; installed on request from the AI Model Manager, each under its own licence):
+  RIFE (rife-ncnn-vulkan, nihui) - MIT. Demucs (Meta AI) - MIT. Whisper (OpenAI) - MIT. facexlib (Xintao Wang) - MIT.
+  spandrel / spandrel_extra_arches (chaiNNer) - MIT. GFPGAN v1.4 (TencentARC) - Apache-2.0. CodeFormer (S-Lab, NTU) -
+  S-Lab License 1.0, non-commercial use only. Real-ESRGAN (Xintao Wang) - BSD-3-Clause. Colorization ECCV16 weights
+  (Richard Zhang, Phillip Isola, Alexei A. Efros) - BSD-2-Clause; the network definition in forge_restore.py follows
+  their published architecture.
+  Color Studio / Audio Lab (optional, installed from AI Models): OpenColorIO (Academy Software Foundation) - BSD-3-Clause.
+  hdr10plus_tool (quietvoid) - MIT. DeepFilterNet (Hendrik Schroeter) - MIT / Apache-2.0. RNNoise models (Gregor Richards,
+  github.com/GregorR/rnnoise-models) for FFmpeg's arnndn filter. nara_wpe (Paderborn University) - MIT. AudioSR (Haohe Liu
+  et al.) - MIT. CLAP (LAION, laion/clap-htsat-unfused) - Apache-2.0, through Hugging Face transformers - Apache-2.0.
+  ACES (Academy Color Encoding System): the built-in output transform uses Stephen Hill's public-domain fit of the
+  ACES RRT/ODT; the OpenColorIO path uses the ACES studio config shipped with OpenColorIO.
+  4.2 AI models, not distributed - downloaded on request by install_ai_extras.bat (AI Models): HAT (Chen et al.) - Apache-2.0.
+  DAT (Chen et al.) - Apache-2.0. SwinIR (Liang et al.) - Apache-2.0. BasicVSR++ and RealBasicVSR (Chan et al., OpenMMLab
+  weights) - Apache-2.0; their network code in forge_vsr_arch.py is ported from OpenMMLab MMagic 1.2.0 - Apache-2.0. FILM
+  (Reda et al., Google) and its PyTorch export by dajes - Apache-2.0. GMFSS Fortuna (98mxr, Tohrusky) and vsgmfss_fortuna
+  (HolyWu) - MIT. SAM 2.1 (Meta) - Apache-2.0, with hydra-core and iopath - MIT. ProPainter (Zhou et al.) - S-Lab License
+  1.0, NON-COMMERCIAL USE ONLY. LaMa (Suvorov et al.) and the lama-cleaner TorchScript (Sanster) - Apache-2.0. BiRefNet
+  (Zheng et al.) - MIT, with kornia - Apache-2.0. Depth Anything V2 Base / Large - CC-BY-NC-4.0, NON-COMMERCIAL USE ONLY
+  (Small: Apache-2.0). Restormer (Zamir et al.) motion deblurring weights - MIT, loaded by spandrel_extra_arches - MIT.
+  Forge Toolbox (optional, installed from AI Models or used from your own installation): OpenCV with contrib modules
+  (opencv-contrib-python-headless) - Apache-2.0. Robust Video Matting (Peter Lin et al.) - GPL-3.0. Depth Anything V2 Small
+  (depth-anything/Depth-Anything-V2-Small-hf) - Apache-2.0 (the Base / Large models are CC-BY-NC-4.0 and are not used).
+  torchvision pretrained models (Faster R-CNN MobileNetV3, DeepLabV3 MobileNetV3) - BSD-3-Clause. pymediainfo - MIT, with
+  MediaInfoLib (MediaArea) - BSD-2-Clause. OpenImageIO (Academy Software Foundation) - Apache-2.0. rawpy - MIT, with LibRaw -
+  LGPL-2.1 / CDDL-1.0. ExifTool (Phil Harvey) - Perl Artistic License / GPL. MKVToolNix (Moritz Bunkus) - GPL-2.0, not
+  distributed: your own installation is used. VapourSynth - LGPL-2.1 (installed with QTGMC).
+  yt-dlp (yt-dlp contributors, github.com/yt-dlp/yt-dlp) - Unlicense, and Deno (the Deno authors, github.com/denoland/deno)
+  - MIT: not distributed; downloaded from their official GitHub releases by install_tools.bat ytdlp (Download a video).

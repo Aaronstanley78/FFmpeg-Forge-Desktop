@@ -8,8 +8,14 @@ These rules apply to every change and every future version of FFmpeg Forge.
   comes from `AppInfo.Version` (the assembly version in `src/Program.cs`). Never hard-code a version number in the
   interface, in logs or in generated files.
 - Tagline: "Convert anything into everything" (`AppInfo.Tagline`).
-- Visual identity: the graphite theme, the cyan to indigo accents and the forge-spark logo defined in `src/Controls.cs`
-  (`Theme`, `Header.DrawLogo`). New windows use the same colours, fonts (Segoe UI / Segoe UI Semibold), dark title bar
+- Visual identity (4.1): the "Midnight Blue" theme (navy page `#090D18`, cards `#111828`, blue accents `#4D94FF` /
+  `#2563EB`) and the blue rounded play logo defined in `src/Controls.cs` (`Theme`, `Header.DrawLogo`; the same artwork
+  is in `src/app.ico`), the left navigation bar, banner and switches of `src/Design41.cs`. Section titles are written
+  in title case (`Design41.TitleCase`). Since 4.1 the classic design (graphite theme, cyan to indigo accents and the
+  forge-spark logo) is the default and both are kept side by side: `Design41.Classic` (from `ui_design=` in
+  settings.ini) chooses the colours of `Theme`, the logo of `Header.DrawLogo`, the header and drop zone paint and the
+  layout of `MainForm.BuildUI`. `src/app.ico` is the classic icon of the executable, `src/app41.ico` the window icon
+  of the 4.1 design. New windows use the same colours, fonts (Segoe UI / Segoe UI Semibold), dark title bar
   (`DarkTitle.Apply`) and buttons (`FlatBtn`).
 - Window and message titles: `AppInfo.Name + " — <topic>"`.
 - The interface language is English, with consistent names for features (for example "AI Denoiser").

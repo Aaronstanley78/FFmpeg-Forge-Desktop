@@ -58,6 +58,7 @@ and pipes the frames to FFmpeg. The temporary folder is deleted afterwards.
 | `Settings/formats.cache` | the list of formats of your FFmpeg build |
 | `FFmpegForge-error.log` | only after an unexpected error: program folder, Windows version, technical error details |
 | `Kandinsky/last_run.log` | log of the last Kandinsky Upscaler run |
+| `Settings/player.ini` | Forge Player choices (picture quality, audio device, equalizer, compressor and pitch values) |
 
 Nothing of this leaves your computer.
 
@@ -67,9 +68,15 @@ Nothing of this leaves your computer.
 | --- | --- | --- |
 | github.com (astral-sh/uv) | uv 0.13.10, the Python installer | SHA-256 checked |
 | github.com (cszn/KAIR) | SCUNet denoiser model | SHA-256 checked |
-| github.com (source archives) | VOSR, WanGP, SeedVR2, RelayVSR, kandinsky-6-sr | pinned to a commit |
+| github.com (source archives) | VOSR, WanGP, SeedVR2, RelayVSR, kandinsky-6-sr; 4.2: BiRefNet, SAM 2, ProPainter | pinned to a commit |
+| download.openmmlab.com | 4.2: BasicVSR++ and RealBasicVSR weights (AI Models) | SHA-256 prefix published in the file name checked |
 | download.pytorch.org, pypi.org | PyTorch and Python packages | official indexes, HTTPS |
 | huggingface.co | AI model weights | HTTPS; RelayVSR and Kandinsky VSR 2.0 pinned to a commit |
+| iptv-org.github.io | Forge Player, Online TV and radio > TV channels: the public channel lists of the iptv-org project, only when you click Load | HTTPS; the streams themselves come from each broadcaster |
+| all.api.radio-browser.info | Forge Player, Online TV and radio > Web radio: the station search of the radio-browser.info community directory, only when you click Search (sends the name, country and genre typed) | HTTPS |
+| github.com (yt-dlp/yt-dlp, denoland/deno) | Download a video: the latest yt-dlp and Deno releases, only when you accept their installation (also `install_tools.bat ytdlp`) | SHA-256 checked against the checksum files published with each release |
+| the addresses you type or open | Forge Player streams and playlist URLs | as given; nothing is sent besides the request itself |
+| the video links you paste | Download a video and Forge Player site links: yt-dlp (`Tools\yt-dlp\yt-dlp.exe`) contacts that site, and for YouTube runs the site's player JavaScript inside Deno to read the video addresses; it runs only when you click Analyse or Download, or play such a link | yt-dlp is started with `--ignore-config`; files go to a temporary folder, then to the folder you chose |
 
 Downloads use `curl.exe` and `tar.exe`, both built into Windows 10 (1803+) and 11; no PowerShell is used.
 
@@ -86,12 +93,18 @@ Downloads use `curl.exe` and `tar.exe`, both built into Windows 10 (1803+) and 1
 | File | Origin | SHA-256 | Verified |
 | --- | --- | --- | --- |
 | `FFmpegForge.exe` | this source code, `Source/build.sh` (Roslyn 4.8, deterministic) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
+| `ForgeDownloader.exe` | this source code, `Source/downloader` + `Source/build.sh` (Roslyn, deterministic; references FFmpegForge.exe) | `38a039b08fe24362630d87336254e6010b11e1ad670babce6a67d13687c2a4c8` | rebuilt: byte-identical |
+| `bin/forge-engine.exe` (x64) | this source code, `Source/engine` (Rust, no crates), `Source/engine/build_engine.sh x64`: rustc 1.97.0 with the standard library built from its source, mingw-w64 GCC 13 | `ca1f1354e6a4e0dfb3626fd004a6d4213d142ae3f39164d59333403384fd46dc` | rebuilt twice: byte-identical (path prefixes mapped out, PE time stamp 0) |
+| `bin/forge-engine.exe` (ARM64 package) | same source, `build_engine.sh arm64`: rustc 1.97.0, llvm-mingw 20261020 (static libunwind) | `1be865d79b1a71b437ad6a604e0d68345dbed7b3c4e9474403c8392cd00335af` | rebuilt twice: byte-identical |
 | `ForgeRTX.exe` | `Source/rtxhelper/ForgeRTX.c`, `Source/build-helpers.sh` (MinGW-w64) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
 | `ForgeOptiX.exe` | `Source/optixhelper/ForgeOptiX.cpp` + NVIDIA OptiX SDK headers (github.com/NVIDIA/optix-dev) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
-| `bin/ffmpeg.exe` | FFmpeg 9.0.2 full build by Gyan Doshi (gyan.dev), GPL v3 | `589e50b766d251afdf181dd664d40bd94407e200b019989fd7468c7d118a28d0` | identical to the official release `GyanD/codexffmpeg` 9.0.2 `ffmpeg-9.0.2-full_build.7z` |
-| `bin/ffprobe.exe` | same release | `02264dfa4f56baaa31e443ece8aa16d397f6b008200e7fd184d22b9009e75fd3` | identical |
-| `bin/ffplay.exe` | same release | `6de07c2f9e5580f6250220341a449b62e03b7b6619848011d9178b1f7599630e` | identical |
+| `bin/ffmpeg.exe` | FFmpeg 9.1 full build by Gyan Doshi (gyan.dev), GPL v3 | `3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf` | identical to the official release `GyanD/codexffmpeg` 9.1 `ffmpeg-9.1-full_build.zip` (package SHA-256 `f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48`) |
+| `bin/ffprobe.exe` | same release | `ff181a5b52664aae7a9f673c3a718440706b33511e8a3e38064ff4f21f1a7bed` | identical |
+| `bin/ffplay.exe` | same release | `35fa7c57b0c9e7fe64991f70dff52c5a273fce47d0fc329e7820362108590700` | identical |
 | `dovi_tool.exe` | dovi_tool 2.3.1 by quietvoid (MIT), `dovi_tool-2.3.1-x86_64-pc-windows-msvc.zip` | `b8f4c53f92c97952f5f51cf59e9e609de2642ae8266c9ef8f7b4fb1b404570d9` | identical to the official release |
+| `bin/mpv/libmpv-2.dll` (x64) | libmpv, mpv v0.42.0-269-gafd386480 built by zhongfly, GPL v2+, `mpv-dev-x86_64-20261209-git-afd386480c.7z` | `5e3d11ca5ed8dba0ae4b22acfaa1ef313e8be0a09cb51c9d2218b860a88bdd17` | identical to the file of the release package (package SHA-256 `92aa8a4e11e30a6c978186502f36dea99afd60e9ff590b0322ecc47dcf7e2cc8`) |
+| `bin/mpv/libmpv-2.dll` (ARM64 package) | same mpv version, `mpv-dev-aarch64-20261209-git-afd386480c.7z` | `bb8bea45e40eb2dbc45c991d2b78a469bced5c2579e55309e4d3ae540e9b1212` | identical to the file of the release package (package SHA-256 `4bd043c78f08d5786d31d4e6f50b307471e28b4d870a28bf5a5130ebc23ccf84`) |
+| `bin/ffmpeg.exe`, `ffprobe.exe`, `ffplay.exe` (ARM64 package) | FFmpeg 9.1 for Windows ARM64 by BtbN, GPL, `ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip` of 2026-12-09 | package `8b33e6ae13a23de1bd6c7a1e7bbfa82cc69692dd450aaca97db4e543fb273e8a` | files unchanged |
 
 ## Reproducible build
 
@@ -135,3 +148,100 @@ link to the source code. Never disable your antivirus to run FFmpeg Forge.
 ## Reporting a security problem
 
 Please open an issue on the project's repository (without exploit details), or contact the maintainer privately.
+
+## 4.0 additions
+
+- **Hardware load (status bar):** every 1.5 s FFmpeg Forge reads the CPU and RAM load (Windows performance counters) and
+  the GPU load / video memory: with an NVIDIA GPU by running `nvidia-smi.exe` (installed with the NVIDIA driver, started
+  by its full path), otherwise with the Windows "GPU Engine" counters. Nothing is sent or written anywhere.
+- **Watch folders (Tools > Watch folders):** the list is stored in `watchfolders.ini` (Settings folder in portable mode,
+  `%APPDATA%\FFmpegForge` otherwise). While FFmpeg Forge is open, each new video or picture in a watched folder starts
+  `FFmpegForge.exe --quick <preset> --out <output folder> "<file>"` (the Explorer-menu conversion). The watched folders
+  are not scanned recursively and the output folder must differ from the watched folder.
+- **Quality check, lossless cut / merge / crop:** they only run FFmpeg / FFprobe locally on the files you choose; the
+  merge writes a temporary list file in `%TEMP%` (FFmpeg concat format).
+
+## 4.1 additions
+
+- **Timeline:** the frames shown are decoded by FFmpeg into a temporary folder (`%TEMP%\FFmpegForge-timeline-<id>`,
+  deleted when the window closes); "Test the settings on this frame" renders a few frames to `%TEMP%` and deletes them.
+- **Loudness (EBU R128 / ATSC A/85):** one extra local FFmpeg pass per file measures the loudness before the conversion.
+- **Subtitle tools:** local FFmpeg / FFprobe commands on the files you choose; outputs are written next to them.
+- **AviSynth:** FFmpeg Forge does not include or download AviSynth. For each video it writes a small script in
+  `%TEMP%\FFmpegForge\avs` (your script with `%SOURCE%` replaced by the file path, or a source line followed by your
+  script) and FFmpeg reads it through its avisynth demuxer, which loads the `AviSynth.dll` you installed. The script
+  runs with your rights, like any AviSynth script you open: only import scripts you trust. "Get AviSynth+" opens the
+  official releases page in your browser, nothing is downloaded by FFmpeg Forge.
+- **Classic / 4.1 interface:** the choice is the line `ui_design=` of `settings.ini`; switching restarts FFmpeg Forge.
+- **Forge AutoPilot:** reads a few seconds of the video with local FFmpeg commands (idet, blurdetect, blockdetect,
+  signalstats, raw gray frames through a pipe) and a thumbnail in `%TEMP%`; nothing is sent anywhere.
+- **Restoration Studio:** FFmpeg filters only; stabilisation writes its motion file and, with AI engines, a lossless
+  intermediate in `%TEMP%\FFmpegForge\restore`. Faces / colorization write `forge_restore_*.py` into `models\custom`
+  and run it with the Python / ONNX AI engine.
+- **AI Model Manager:** two new plain-text installers. `install_rife.bat` downloads rife-ncnn-vulkan 20221029 (GitHub
+  release, SHA-256 checked). `install_ai_extras.bat` installs Demucs, Whisper, facexlib / spandrel_extra_arches /
+  OpenCV into the AI runtime with uv (versions pinned; Demucs without its dependency pins so the CUDA PyTorch is never
+  replaced), and downloads CodeFormer, GFPGAN v1.4 and Real-ESRGAN weights from their GitHub releases (SHA-256 checked)
+  and the ECCV16 colorization weights from the authors' storage (no published hash: HTTPS only). facexlib, Demucs and
+  Whisper download their own detector / model files on first use. Uninstall deletes files only after you confirm it.
+- **Demucs / Whisper:** the audio is converted to a temporary WAV in `%TEMP%`, processed locally, and the results are
+  written next to your file.
+- **Color Studio:** frames are read through FFmpeg pipes; LUTs (ACES, OpenColorIO, colour match, Hald bake) are written to
+  `%TEMP%\FFmpegForge\luts`. OpenColorIO runs in its own Python environment (`Tools\venv`) only to bake LUTs.
+- **HDR10+ / Dolby Vision tools:** dovi_tool (bundled) and hdr10plus_tool work on a temporary copy of the HEVC stream in
+  `%TEMP%\FFmpegForge\hdrtools`; the result is a new MKV next to the video, the original is never changed.
+- **Audio Lab:** the AI pass writes temporary WAV files in `%TEMP%\FFmpegForge\audiolab`, deleted after the export.
+  New plain-text installers: `install_tools.bat` (OpenColorIO 2.4.2 with uv; hdr10plus_tool 1.7.0, DeepFilterNet 0.5.6
+  and three RNNoise models, all SHA-256 checked) and `install_audiosr.bat` (AudioSR 0.0.7 in its own Python 3.10
+  environment with PyTorch 2.5.1 CUDA). `install_ai_extras.bat` adds `wpe` (nara_wpe) and `clap` (transformers; the
+  CLAP model downloads from Hugging Face on first use).
+- **Forge Toolbox:** analyses and exports run FFmpeg / ffprobe; temporary files go to `%TEMP%\FFmpegForge\toolbox`,
+  `vision`, `compare`, `multitrack`, `resume`, `node`, `distributed` and are cleaned automatically (Toolbox > Smart cache management).
+  New plain-text installer steps: `install_ai_extras.bat vision` (OpenCV contrib 4.10.0.84, transformers 4.46.3, Robust Video
+  Matting weights, SHA-256 checked), `install_tools.bat media` (pymediainfo 7.0.1, OpenImageIO 3.2.3.0, rawpy 0.28.0 with uv)
+  and `install_tools.bat exiftool` (official exiftool.org package, checked against the SHA-256 published by exiftool.org).
+  MKVToolNix is never downloaded: FFmpeg Forge uses your own installation.
+- **Process engine in Rust (4.2):** `bin/forge-engine.exe` runs the tools of the conversions and of the processing engines for
+  FFmpegForge.exe (FFmpeg, the Python AI and audio engines, Demucs, Whisper...) and the yt-dlp / FFmpeg steps of Download a video.
+  It opens no network connection, writes no file except what the tool writes, and reads the tool's command line from a
+  temporary file in `%TEMP%\FFmpegForge\engine` (deleted after the run). On Windows it puts the tool in a job object, so the
+  tool and every process it starts stop on cancel or when FFmpeg Forge closes. It is an ordinary console program, not
+  packed and not obfuscated; if it is missing or blocked, FFmpeg Forge uses its built-in C# runner (`FORGE_ENGINE=csharp`
+  forces that runner).
+- **4.2 AI models (AI Models):** installed by FFmpegForge.exe itself (ModelInstall.cs: HTTPS download, SHA-256 check, the AI
+  runtime's own uv for the Python packages, every message shown in the installation window); the same steps are in
+  install_ai_extras.bat for manual use. Components: `srmodels` (SwinIR from its official GitHub release; HAT and DAT from
+  Hugging Face mirrors of the authors' Google Drive files), `vsr` (BasicVSR++ / RealBasicVSR from download.openmmlab.com),
+  `film`, `lama`, `deblur` (Restormer, official GitHub release), `gmfss` (PyPI wheel `vsgmfss_fortuna` 1.0.0 installed with `--require-hashes`), `birefnet`, `sam2`, `propainter`
+  (source code pinned to a commit, weights from the official releases; SAM 2.1 from Meta's own Hugging Face repository).
+  Every weight file is checked against its SHA-256 before use (OpenMMLab files: the SHA-256 prefix in their name). The
+  network code of BasicVSR++ / RealBasicVSR (`forge_vsr_arch.py`, ported from MMagic, Apache-2.0) and the pure PyTorch
+  "softsplat" of GMFSS (`forge_interp.py`, replacing a CUDA kernel compiled at run time) are part of FFmpeg Forge's source.
+  BiRefNet, SAM 2 and ProPainter run from their own source folders in the AI runtime; nothing is loaded from the network at
+  run time except the Depth Anything V2 models (Hugging Face, first use).
+- **Download a video (4.2):** the Download window (or `install_tools.bat ytdlp`) downloads the latest official yt-dlp (`yt-dlp.exe`, or `yt-dlp_arm64.exe`
+  on Windows on ARM) and Deno releases from github.com, checks them against `SHA2-256SUMS` and the `.sha256sum` file of the
+  same release (a file that does not match is deleted), and puts them in `Tools\yt-dlp`. In the window this runs inside
+  FFmpegForge.exe (HTTPS with TLS 1.2 / 1.3, no console, no PowerShell); every step and error is shown in its log. yt-dlp is a separate program started by FFmpeg Forge (no code of it is
+  loaded into FFmpegForge.exe); the download goes to `%TEMP%\FFmpegForge-download-*`, deleted after the copy or conversion.
+- **REST API / LAN encoding server:** off by default. Plain `TcpListener`, no administrator rights, no URL reservation, no
+  firewall rule created by FFmpeg Forge (Windows asks you the first time the LAN server listens). Every request needs the
+  random access key (`X-Forge-Key`, compared in constant time; "New key" revokes the old one). The control API answers
+  `127.0.0.1` only unless you allow the network. The encoding node accepts only a whitelist of encoder settings (codec,
+  quality, preset, pixel format, height) and builds the FFmpeg command itself; uploaded segments stay in its temporary folder.
+- **Pipeline Studio:** pipelines are JSON files (.forgepipe). Python and VapourSynth nodes contain code: before it runs the
+  first time, FFmpeg Forge shows it and asks you to allow it (remembered by its SHA-256; the CLI needs `--trust`).
+  Pipelines are downloaded over HTTPS only, from the address you type. Intermediates are written to
+  `%TEMP%\FFmpegForge\pipeline-cache` (Clear cache, or Toolbox > Smart cache management).
+- **Plugins:** a plugin is a folder with a plain-text `plugin.ini`. Filter plugins only describe FFmpeg filters. A tool plugin
+  can start a program only from its own folder (or FFmpeg / ffprobe), after you allow it; the approval is tied to the
+  program's SHA-256 and asked again if the file changes. No DLL or script is ever loaded into FFmpeg Forge.
+- **Presets:** plain-text key = value lists; only output / encoding settings are applied (never paths, servers, keys or plugin
+  approvals). Online catalogues are downloaded over HTTPS only, from the address you type.
+- **Forge CLI:** `forge.cmd` starts `FFmpegForge.exe --cli` (same program, attached to your console).
+- **Autosave:** `autosave.forgeproj` and `session.lock` in the settings folder (queue paths and settings only).
+- **32K pictures:** FFmpeg renders the picture at 16K into a pipe (no temporary file); FFmpeg Forge enlarges it and
+  writes the PNG itself (standard zlib / CRC-32 / Adler-32, no external library), next to the original.
+- **Explorer menu:** the same per-user registry keys as before (HKCU\Software\Classes), rewritten once for the new
+  entries (menu version 4.1-r6); "Uninstall" still removes all of them.
+
