@@ -172,7 +172,9 @@ Please open an issue on the project's repository (without exploit details), or c
   script) and FFmpeg reads it through its avisynth demuxer, which loads the `AviSynth.dll` you installed. The script
   runs with your rights, like any AviSynth script you open: only import scripts you trust. "Get AviSynth+" opens the
   official releases page in your browser, nothing is downloaded by FFmpeg Forge.
-- **Classic / 4.1 interface:** the choice is the line `ui_design=` of `settings.ini`; switching restarts FFmpeg Forge.
+- **Interface (5.0):** there is one interface. The size of the window and of its panels is kept in `settings.ini` (`ui_*`), and
+  the presets you save in `Settings/presets`. The viewer, the scopes, the timeline and the QC page read your files with
+  local FFmpeg commands; nothing is sent anywhere.
 - **Forge AutoPilot:** reads a few seconds of the video with local FFmpeg commands (idet, blurdetect, blockdetect,
   signalstats, raw gray frames through a pipe) and a thumbnail in `%TEMP%`; nothing is sent anywhere.
 - **Restoration Studio:** FFmpeg filters only; stabilisation writes its motion file and, with AI engines, a lossless
@@ -245,3 +247,14 @@ Please open an issue on the project's repository (without exploit details), or c
 - **Explorer menu:** the same per-user registry keys as before (HKCU\Software\Classes), rewritten once for the new
   entries (menu version 4.1-r6); "Uninstall" still removes all of them.
 
+## 5.0
+
+- **Render Manager:** each render is a child process of FFmpeg Forge (`FFmpegForge.exe --cli task <file>`), started without a
+  shell and stopped with the program. The queue is a JSON file in `Settings` (`render-queue.json`).
+- **Renders shared on the network:** off by default. It uses the encoding node of 4.1 (port 48791, key required). A node accepts
+  only a fixed list of render types, reads their values again with its own parsers, chooses its own file paths, and never runs a
+  command line received from the network. The traffic is not encrypted: use it on a network you trust.
+- **GPU Engine 2.0:** `install_gpu_engine.bat` installs DirectML, OpenVINO or TensorRT packages from PyPI into the AI runtime, only
+  when you click Install.
+- **Projects:** a `.forgeproject` is JSON (file paths, times, effect names and amounts). Effects are looked up by name in a fixed
+  list: a project cannot contain an FFmpeg command.
