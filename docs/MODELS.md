@@ -1,0 +1,731 @@
+# AI models of FFmpeg Forge 2027.0
+
+Back to the [README](../README.md). Each model keeps the licence of its author. "NC" means non-commercial use only.
+
+## Models of the program
+
+**Included in the archive:** WinkyUpscaler 2 (Detailed and Fast), Steppe 2.1, MIRNet-v2 (non-commercial use only).
+
+**Installed on request, to enlarge and restore videos and pictures:**
+
+- **SeedVR2:** 1.4B, 3B (Q4, Q8, FP8, FP16), 7B and 7B Sharp (Q4, FP8, FP16)
+- **Diffusion:** Kandinsky ImageSR 2.0 (×1, ×2, ×4), Kandinsky VSR 2.0, FlashVSR 1.1, ReCaVSR, VOSR 2.0, LTX 2.5 Upscale, LTX 2.5 CQ Enhancer
+- **Upscalers:** HEART, Real-ESRGAN, HAT, DAT, SwinIR, BasicVSR++, RealBasicVSR, RazorNext, VisionNext, OptiPulsar
+- **NVIDIA:** RTX Video Super Resolution, RTX TrueHDR, DLSS, OptiX Denoiser
+- **Repair:** SCUNet, Restormer, UniMotionDeblur, GFPGAN 1.4, CodeFormer (non-commercial), ProPainter (non-commercial), LaMa, Colorization ECCV16
+- **Smooth motion:** RIFE, FILM, GMFSS Fortuna
+- **Masks and depth:** SAM 2, BiRefNet, Robust Video Matting, Depth Anything V2, MoGe-2 (non-commercial)
+
+**Installed on request, for sound:** Demucs, AudioSR, DeepFilterNet, RNNoise, Whisper, CLAP.
+
+**Stem Studio:**
+
+| Model | Separates | Size | Licence |
+| --- | --- | --- | --- |
+| `model_bs_roformer_ep_368_sdr_12.9628.ckpt` (viperx) | Vocals, instrumental | 639 MB | not stated |
+| `bs_roformer_male_female_by_aufr33_sdr_7.2889.ckpt` (aufr33) | Male voice, female voice | 527 MB | not stated |
+| `mvsep_mega_model_bs_roformer_53_stems_v1.ckpt` (ZFTurbo / MVSep) | 53 stems, below | 1.37 GB | MIT |
+
+The 53 stems:
+
+- **Wind:** Accordion, Bassoon, Brass, Clarinet, Flute, French horn, Harmonica, Oboe, Saxophone, Trombone, Trumpet, Tuba, All wind, Woodwind
+- **Guitars:** Acoustic guitar, Banjo, Dobro, Electric guitar, Guitar, Mandolin, Sitar, Ukulele
+- **Voices:** Backing vocals, Lead vocal, All vocals
+- **Bass:** Bass, Double bass
+- **Percussion:** Bells, Congas, Glockenspiel, Marimba, Percussion, Tambourine, Timpani, Triangle, Wind chimes
+- **Strings:** Bowed strings, Cello, Harp, Strings, Viola, Violin
+- **Keys:** Digital piano, Harpsichord, Keys, Organ, Piano
+- **Drums:** Drums, Hi-hat, Kick, Snare, Toms
+- **Synth:** Synth
+
+## The 664 OpenModelDB models
+
+Each line gives the name, the enlargement, the type of network, the author and the licence. The groups are those of the program.
+
+### Photos and faces (99)
+
+- [4x SPSR](https://openmodeldb.info/models/4x-SPSR) ×4 · SPSR · Cheng Ma · no licence stated
+- [4xArtFaces\_realplksr\_dysample](https://openmodeldb.info/models/4x-ArtFaces-realplksr-dysample) ×4 · RealPLKSR_dysample · Helaman · CC-BY-4.0
+- [4xFaceUpDAT](https://openmodeldb.info/models/4x-FaceUpDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xFaceUpLDAT](https://openmodeldb.info/models/4x-FaceUpLDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xFaceUpSharpDAT](https://openmodeldb.info/models/4x-FaceUpSharpDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xFaceUpSharpLDAT](https://openmodeldb.info/models/4x-FaceUpSharpLDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xFFHQDAT](https://openmodeldb.info/models/4x-FFHQDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xFFHQLDAT](https://openmodeldb.info/models/4x-FFHQLDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xLSDIR](https://openmodeldb.info/models/4x-LSDIR) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xLSDIRDAT](https://openmodeldb.info/models/4x-LSDIRDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xLSDIRplus](https://openmodeldb.info/models/4x-LSDIRplus) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xLSDIRplusC](https://openmodeldb.info/models/4x-LSDIRplusC) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xLSDIRplusN](https://openmodeldb.info/models/4x-LSDIRplusN) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xLSDIRplusR](https://openmodeldb.info/models/4x-LSDIRplusR) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xNomos2\_hq\_atd](https://openmodeldb.info/models/4x-Nomos2-hq-atd) ×4 · ATD · Helaman · CC-BY-4.0
+- [4xNomos2\_hq\_dat2](https://openmodeldb.info/models/4x-Nomos2-hq-dat2) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xNomos2\_hq\_drct-l](https://openmodeldb.info/models/4x-Nomos2-hq-drct-l) ×4 · DRCT · Helaman · CC-BY-4.0
+- [4xNomos2\_hq\_mosr](https://openmodeldb.info/models/4x-Nomos2-hq-mosr) ×4 · MoSR · Helaman · CC-BY-4.0
+- [4xNomos2\_otf\_esrgan](https://openmodeldb.info/models/4x-Nomos2-otf-esrgan) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xNomos2\_realplksr\_dysample](https://openmodeldb.info/models/4x-Nomos2-realplksr-dysample) ×4 · RealPLKSR · Helaman · CC-BY-4.0
+- [4xNomos8k\_atd\_jpg](https://openmodeldb.info/models/4x-Nomos8k-atd-jpg) ×4 · ATD · Helaman · CC-BY-4.0
+- [4xNomosWebPhoto\_atd](https://openmodeldb.info/models/4x-NomosWebPhoto-atd) ×4 · ATD · Helaman · CC-BY-4.0
+- [4xNomosWebPhoto\_esrgan](https://openmodeldb.info/models/4x-NomosWebPhoto-esrgan) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [4xNomosWebPhoto\_RealPLKSR](https://openmodeldb.info/models/4x-NomosWebPhoto-RealPLKSR) ×4 · RealPLKSR · Helaman · CC-BY-4.0
+- [4xPurePhoto-RealPLSKR](https://openmodeldb.info/models/4x-PurePhoto-RealPLSKR) ×4 · RealPLKSR · asterixcool · CC-BY-SA-4.0
+- [4xRealWebPhoto\_v2\_rgt\_s](https://openmodeldb.info/models/4x-RealWebPhoto-v2-rgt-s) ×4 · RGT · Helaman · CC-BY-4.0
+- [4xRealWebPhoto\_v3\_atd](https://openmodeldb.info/models/4x-RealWebPhoto-v3-atd) ×4 · ATD · Helaman · CC-BY-4.0
+- [4xRealWebPhoto\_v4\_dat2](https://openmodeldb.info/models/4x-RealWebPhoto-v4-dat2) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xRealWebPhoto\_v4\_drct-l](https://openmodeldb.info/models/4x-RealWebPhoto-v4-drct-l) ×4 · DRCT · Helaman · CC-BY-4.0
+- [4xSSDIRDAT](https://openmodeldb.info/models/4x-SSDIRDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [BigFace](https://openmodeldb.info/models/4x-BigFace) ×4 · ESRGAN · DinJerr · no licence stated
+- [BigFace v3](https://openmodeldb.info/models/4x-BigFace-v3) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFace V3 Blend](https://openmodeldb.info/models/4x-BigFace-V3-Blend) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFace V3 Clear](https://openmodeldb.info/models/4x-BigFace-V3-Clear) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [Box](https://openmodeldb.info/models/4x-Box) ×4 · ESRGAN · buildist · GPL-3.0
+- [BSRGAN](https://openmodeldb.info/models/4x-BSRGAN) ×4 · ESRGAN · cszn · Apache-2.0
+- [BSRGANx2](https://openmodeldb.info/models/2x-BSRGAN) ×2 · ESRGAN · cszn · Apache-2.0
+- [BSSbeveHarvey](https://openmodeldb.info/models/4x-BS-SbeveHarvey) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [Cat\_Patch](https://openmodeldb.info/models/4x-Cat-Patch) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [ClearRealityV1](https://openmodeldb.info/models/4x-ClearRealityV1) ×4 · SPAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Deoldify](https://openmodeldb.info/models/4x-Deoldify) ×4 · ESRGAN · Rastrum · CC0-1.0
+- [Face Focus](https://openmodeldb.info/models/4x-Face-Focus) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [Face-Ality V1 (Fatality Faces)](https://openmodeldb.info/models/4x-Face-Ality-V1) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Faces\_04\_N](https://openmodeldb.info/models/4x-Faces-04-N) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [FArtFace](https://openmodeldb.info/models/4x-FArtFace) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [Frankendata\_FullDegradation\_SRFormer](https://openmodeldb.info/models/4x-Frankendata-FullDegradation-SRFormer) ×4 · SRFormer · Crustaceous D · no licence stated
+- [LSDIR Compact](https://openmodeldb.info/models/4x-LSDIRCompact) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIR Compact C](https://openmodeldb.info/models/4x-LSDIRCompactC) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIR Compact C3](https://openmodeldb.info/models/4x-LSDIRCompactC3) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIR Compact R](https://openmodeldb.info/models/4x-LSDIRCompactR) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIR Compact R3](https://openmodeldb.info/models/4x-LSDIRCompactR3) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIR Compact v2](https://openmodeldb.info/models/4x-LSDIRCompact-v2) ×4 · Compact · Helaman · CC-BY-4.0
+- [LSDIRCompactN](https://openmodeldb.info/models/4x-LSDIRCompactN) ×4 · Compact · Helaman · CC-BY-4.0
+- [Nickelback](https://openmodeldb.info/models/4x-Nickelback) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [NickelbackFS](https://openmodeldb.info/models/4x-NickelbackFS) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [Nickelfront](https://openmodeldb.info/models/4x-Nickelfront) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [NMKD Superscale](https://openmodeldb.info/models/4x-NMKD-Superscale) ×4 · ESRGAN · Nmkd · WTFPL
+- [Nomos8k\_span\_otf\_medium](https://openmodeldb.info/models/4x-Nomos8k-span-otf-medium) ×4 · SPAN · Helaman · CC-BY-4.0
+- [Nomos8k\_span\_otf\_strong](https://openmodeldb.info/models/4x-Nomos8k-span-otf-strong) ×4 · SPAN · Helaman · CC-BY-4.0
+- [Nomos8k\_span\_otf\_weak](https://openmodeldb.info/models/4x-Nomos8k-span-otf-weak) ×4 · SPAN · Helaman · CC-BY-4.0
+- [Nomos8kHAT-L\_otf](https://openmodeldb.info/models/4x-Nomos8kHAT-L-otf) ×4 · HAT · Helaman · CC-BY-4.0
+- [Nomos8kSC](https://openmodeldb.info/models/4x-Nomos8kSC) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [NomosUniDAT\_otf](https://openmodeldb.info/models/4x-NomosUniDAT-otf) ×4 · DAT · Helaman · CC-BY-4.0
+- [OmniSR 2x DF2K](https://openmodeldb.info/models/2x-OmniSR-DF2K) ×2 · OmniSR · Hang Wang · Apache-2.0
+- [OmniSR 2x DIV2K](https://openmodeldb.info/models/2x-OmniSR-DIV2K) ×2 · OmniSR · Hang Wang · Apache-2.0
+- [OmniSR 3x DF2K](https://openmodeldb.info/models/3x-OmniSR-DF2K) ×3 · OmniSR · Hang Wang · Apache-2.0
+- [OmniSR 3x DIV2K](https://openmodeldb.info/models/3x-OmniSR-DIV2K) ×3 · OmniSR · Hang Wang · Apache-2.0
+- [OmniSR 4x DF2K](https://openmodeldb.info/models/4x-OmniSR-DF2K) ×4 · OmniSR · Hang Wang · Apache-2.0
+- [OmniSR 4x DIV2K](https://openmodeldb.info/models/4x-OmniSR-DIV2K) ×4 · OmniSR · Hang Wang · Apache-2.0
+- [Parimg Compact](https://openmodeldb.info/models/2x-ParimgCompact) ×2 · Compact · Helaman · CC-BY-4.0
+- [PurePhoto span](https://openmodeldb.info/models/4x-PurePhoto-span) ×4 · SPAN · asterixcool · CC-BY-SA-4.0
+- [RealESR General WDN x4 v3](https://openmodeldb.info/models/4x-realesr-general-wdn-x4v3) ×4 · Compact · xinntao · BSD-3-Clause
+- [RealESR General x4 v3](https://openmodeldb.info/models/4x-realesr-general-x4v3) ×4 · Compact · xinntao · BSD-3-Clause
+- [RealESRGAN\_x2Plus](https://openmodeldb.info/models/2x-realesrgan-x2plus) ×2 · ESRGAN · xinntao · BSD-3-Clause
+- [RealESRGAN\_x4Plus](https://openmodeldb.info/models/4x-realesrgan-x4plus) ×4 · ESRGAN · xinntao · BSD-3-Clause
+- [Realistic Misc](https://openmodeldb.info/models/4x-Misc) ×4 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [RealSR DF2K](https://openmodeldb.info/models/4x-realsr-df2k) ×4 · ESRGAN · jixiaozhong · Apache-2.0
+- [RealSR DF2K (JPEG)](https://openmodeldb.info/models/4x-realsr-df2k-jpeg) ×4 · ESRGAN · jixiaozhong · Apache-2.0
+- [RealSR DPED](https://openmodeldb.info/models/4x-realsr-dped) ×4 · ESRGAN · jixiaozhong · Apache-2.0
+- [Rybu](https://openmodeldb.info/models/4x-Rybu) ×4 · Compact · musl · CC0-1.0
+- [SmolFace](https://openmodeldb.info/models/4x-SmolFace) ×4 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [SmolFace Clean](https://openmodeldb.info/models/4x-SmolFace-Clean) ×4 · ESRGAN · DinJerr · no licence stated
+- [SPANkendata](https://openmodeldb.info/models/4x-SPANkendata) ×4 · SPAN · Crustaceous D · CC-BY-SA-4.0
+- [SwinIR-L-x4-GAN (realSR-BSRGAN-DFOWMFC-s64w8)](https://openmodeldb.info/models/4x-realSR-BSRGAN-DFOWMFC-s64w8-SwinIR-L-x4-GAN) ×4 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x2 (classicalSR-DF2K-s64w8)](https://openmodeldb.info/models/2x-classicalSR-DF2K-s64w8-SwinIR-M) ×2 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x2 (classicalSR-DIV2K-s64w8)](https://openmodeldb.info/models/2x-classicalSR-DIV2K-s64w8-SwinIR-M) ×2 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x2 (lightweightSR-DIV2K-s64w8)](https://openmodeldb.info/models/2x-lightweightSR-DIV2K-s64w8-SwinIR-S) ×2 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x2-GAN (realSR-BSRGAN-DFO-s64w8)](https://openmodeldb.info/models/2x-realSR-BSRGAN-DFO-s64w8-SwinIR-M-x2-GAN) ×2 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x3 (classicalSR-DF2K-s64w8)](https://openmodeldb.info/models/3x-classicalSR-DF2K-s64w8-SwinIR-M) ×3 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x3 (classicalSR-DIV2K-s64w8)](https://openmodeldb.info/models/3x-classicalSR-DIV2K-s64w8-SwinIR-M) ×3 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x3 (lightweightSR-DIV2K-s64w8)](https://openmodeldb.info/models/3x-lightweightSR-DIV2K-s64w8-SwinIR-S) ×3 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x4 (classicalSR-DF2K-s64w8)](https://openmodeldb.info/models/4x-classicalSR-DF2K-s64w8-SwinIR-M) ×4 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x4 (classicalSR-DIV2K-s64w8)](https://openmodeldb.info/models/4x-classicalSR-DIV2K-s64w8-SwinIR-M) ×4 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x4 (lightweightSR-DIV2K-s64w8)](https://openmodeldb.info/models/4x-lightweightSR-DIV2K-s64w8-SwinIR-S) ×4 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x4-GAN (realSR-BSRGAN-DFO-s64w8)](https://openmodeldb.info/models/4x-realSR-BSRGAN-DFO-s64w8-SwinIR-M-x4-GAN) ×4 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x8 (classicalSR-DF2K-s64w8)](https://openmodeldb.info/models/8x-classicalSR-DF2K-s64w8-SwinIR-M) ×8 · SwinIR · JingyunLiang · Apache-2.0
+- [SwinIR-M-x8 (classicalSR-DIV2K-s64w8)](https://openmodeldb.info/models/8x-classicalSR-DIV2K-s64w8-SwinIR-M) ×8 · SwinIR · JingyunLiang · Apache-2.0
+- [TGHQFace](https://openmodeldb.info/models/8x-TGHQFace) ×8 · ESRGAN · TorrentGuy · GPL-3.0
+- [Valar](https://openmodeldb.info/models/4x-Valar) ×4 · ESRGAN+ · musl · CC0-1.0
+
+### Videos (8)
+
+- [2xLiveActionV1\_SPAN](https://openmodeldb.info/models/2x-LiveActionV1-SPAN) ×2 · SPAN · jcj83429 · CC-BY-NC-SA-4.0
+- [DeIndeo](https://openmodeldb.info/models/4x-DeIndeo) ×4 · ESRGAN · Wild West Quest#7975 · WTFPL
+- [REDSVAL-7f-RRDB Lite](https://openmodeldb.info/models/4x-REDSVAL-7f-RRDB-Lite) ×4 · SOFVSR · Joey · CC-BY-NC-SA-4.0
+- [VESRGAN\_G](https://openmodeldb.info/models/4x-VESRGAN-G) ×4 · SOFVSR · victorca25 · no licence stated
+- [VHS upscale and denoise Film](https://openmodeldb.info/models/2x-VHS-upscale-and-denoise-Film) ×2 · ESRGAN · Itewreed · CC-BY-NC-SA-4.0
+- [VHS2HD](https://openmodeldb.info/models/2x-VHS2HD) ×2 · RealPLKSR · asterixcool · CC-BY-SA-4.0
+- [VimeoScale](https://openmodeldb.info/models/4x-VimeoScale) ×4 · SOFVSR · Sazoji · CC-BY-SA-4.0
+- [VimeoScale Unet](https://openmodeldb.info/models/2x-VimeoScale-Unet) ×2 · SOFVSR · Sazoji · CC-BY-SA-4.0
+
+### Anime and cartoons (184)
+
+- [1ch-Alpha Lite](https://openmodeldb.info/models/4x-1ch-Alpha-Lite) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [2x Pooh V4](https://openmodeldb.info/models/2x-Pooh-V4) ×2 · ESRGAN · SharekhaN · CC-BY-NC-SA-4.0
+- [2x-AnimeSharpV2\_MoSR\_Sharp](https://openmodeldb.info/models/2x-AnimeSharpV2-MoSR-Sharp) ×2 · MoSR · Kim2091 · CC-BY-NC-SA-4.0
+- [2x-AnimeSharpV2\_MoSR\_Soft](https://openmodeldb.info/models/2x-AnimeSharpV2-MoSR-Soft) ×2 · MoSR · Kim2091 · CC-BY-NC-SA-4.0
+- [2x-AnimeSharpV2\_RPLKSR\_Sharp](https://openmodeldb.info/models/2x-AnimeSharpV2-RPLKSR-Sharp) ×2 · RealPLKSR · Kim2091 · CC-BY-NC-SA-4.0
+- [2x-AnimeSharpV2\_RPLKSR\_Soft](https://openmodeldb.info/models/2x-AnimeSharpV2-RPLKSR-Soft) ×2 · RealPLKSR · Kim2091 · CC-BY-NC-SA-4.0
+- [2x-NomosUni\_compact\_multijpg](https://openmodeldb.info/models/2x-NomosUni-compact-multijpg) ×2 · Compact · Helaman · CC-BY-4.0
+- [2x-NomosUni\_span\_multijpg](https://openmodeldb.info/models/2x-NomosUni-span-multijpg) ×2 · SPAN · Helaman · CC-BY-4.0
+- [2x\_DBZScanLite](https://openmodeldb.info/models/2x-DBZScanLite) ×2 · ESRGAN · SaurusX · CC-BY-NC-4.0
+- [2x\_Garfield1\_308k](https://openmodeldb.info/models/2x-Garfield1-308k) ×2 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [2xHFA2kAVCCompact](https://openmodeldb.info/models/2x-HFA2kAVCCompact) ×2 · Compact · Helaman · CC-BY-4.0
+- [2xHFA2kAVCEDSR\_M](https://openmodeldb.info/models/2x-HFA2kAVCEDSR-M) ×2 · EDSR · Helaman · CC-BY-4.0
+- [2xHFA2kAVCOmniSR](https://openmodeldb.info/models/2x-HFA2kAVCOmniSR) ×2 · OmniSR · Helaman · CC-BY-4.0
+- [2xHFA2kAVCSRFormer\_light](https://openmodeldb.info/models/2x-HFA2kAVCSRFormer-light) ×2 · SRFormer · Helaman · CC-BY-4.0
+- [2xken-v1-eva-01](https://openmodeldb.info/models/2x-ken-v1-eva-01) ×2 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [4x-NomosUni\_span\_multijpg](https://openmodeldb.info/models/4x-NomosUni-span-multijpg) ×4 · SPAN · Helaman · CC-BY-4.0
+- [4x\_ardo](https://openmodeldb.info/models/4x-ardo) ×4 · OmniSR · musl · CC0-1.0
+- [4xHFA2k\_ludvae\_realplksr\_dysample](https://openmodeldb.info/models/4x-HFA2k-ludvae-realplksr-dysample) ×4 · RealPLKSR_dysample · Helaman · CC-BY-4.0
+- [4xHFA2kLUDVAEGRL\_small](https://openmodeldb.info/models/4x-HFA2kLUDVAEGRL-small) ×4 · GRL · Helaman · CC-BY-4.0
+- [4xHFA2kLUDVAESRFormer\_light](https://openmodeldb.info/models/4x-HFA2kLUDVAESRFormer-light) ×4 · SRFormer · Helaman · CC-BY-4.0
+- [4xHFA2kLUDVAESwinIR\_light](https://openmodeldb.info/models/4x-HFA2kLUDVAESwinIR-light) ×4 · SwinIR · Helaman · CC-BY-4.0
+- [4xNomos8kDAT](https://openmodeldb.info/models/4x-Nomos8kDAT) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xNomos8kSCHAT-L](https://openmodeldb.info/models/4x-Nomos8kSCHAT-L) ×4 · HAT · Helaman · CC-BY-4.0
+- [4xNomos8kSCHAT-S](https://openmodeldb.info/models/4x-Nomos8kSCHAT-S) ×4 · HAT · Helaman · CC-BY-4.0
+- [4xNomos8kSCSRFormer](https://openmodeldb.info/models/4x-Nomos8kSCSRFormer) ×4 · SRFormer · Helaman · CC-BY-4.0
+- [4xNomosUniDAT2\_box](https://openmodeldb.info/models/4x-NomosUniDAT2-box) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xNomosUniDAT\_bokeh\_jpg](https://openmodeldb.info/models/4x-NomosUniDAT-bokeh-jpg) ×4 · DAT · Helaman · CC-BY-4.0
+- [90s Cartoon v1](https://openmodeldb.info/models/2x-90s-cartoon-v1) ×2 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [90s Sonic 2x (Large)](https://openmodeldb.info/models/2x-90s-Sonic-LG) ×2 · RealPLKSR · pokepress · MIT
+- [90s Sonic 2x (Small)](https://openmodeldb.info/models/2x-90s-Sonic) ×2 · Compact · pokepress · MIT
+- [AbeScale](https://openmodeldb.info/models/4x-AbeScale) ×4 · ESRGAN · mitch#1337 · GPL-3.0
+- [Adore](https://openmodeldb.info/models/2x-Adore) ×2 · Real-CUGAN · renarchi · CC-BY-NC-SA-4.0
+- [American Dad 2](https://openmodeldb.info/models/4x-American-Dad-2) ×4 · ESRGAN · PHEONiX · no licence stated
+- [AnalogFrames 1.0](https://openmodeldb.info/models/4x-AnalogFrames-1-0) ×4 · ESRGAN · Muf · WTFPL
+- [Ani4K](https://openmodeldb.info/models/2x-Ani4K) ×2 · Compact · Sirosky · CC-BY-NC-4.0
+- [Ani4VK v2 Compact](https://openmodeldb.info/models/2x-Ani4VK-v2-Compact) ×2 · Compact · Sirosky · CC-BY-NC-4.0
+- [Anifilm Compact (2x)](https://openmodeldb.info/models/2x-anifilm-compact) ×2 · Compact · Kim2091 · CC-BY-NC-SA-4.0
+- [Anifilm Compact (4x)](https://openmodeldb.info/models/4x-anifilm-compact) ×4 · Compact · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeClassics UltraLite](https://openmodeldb.info/models/2x-AnimeClassics-UltraLite) ×2 · ESRGAN · CG1989 · CC-BY-NC-SA-4.0
+- [AnimeJaNai Standard v1 Compact](https://openmodeldb.info/models/2x-AnimeJaNai-Standard-v1-Compact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai Standard v1 SuperUltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-Standard-v1-SuperUltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai Standard v1 UltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-Standard-v1-UltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai Strong v1 Compact](https://openmodeldb.info/models/2x-AnimeJaNai-Strong-v1-Compact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai Strong v1 UltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-Strong-v1-UltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai v2 Compact](https://openmodeldb.info/models/2x-AnimeJaNai-v2-Compact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai v2 SuperUltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-v2-SuperUltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai v2 UltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-v2-UltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai\_HD\_V3\_Compact](https://openmodeldb.info/models/2x-AnimeJaNai-HD-V3-Compact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai\_HD\_V3\_SuperUltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-HD-V3-SuperUltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [AnimeJaNai\_HD\_V3\_UltraCompact](https://openmodeldb.info/models/2x-AnimeJaNai-HD-V3-UltraCompact) ×2 · Compact · the database · CC-BY-NC-SA-4.0
+- [animerd v1](https://openmodeldb.info/models/4x-animerd-v1) ×4 · Compact · musl · CC0-1.0
+- [AnimeSharp](https://openmodeldb.info/models/4x-AnimeSharp) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeSharp lite](https://openmodeldb.info/models/4x-AnimeSharp-lite) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeSharpV3](https://openmodeldb.info/models/2x-AnimeSharpV3) ×2 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeSharpV3\_RCAN](https://openmodeldb.info/models/2x-AnimeSharpV3-RCAN) ×2 · RCAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeSharpV4](https://openmodeldb.info/models/2x-AnimeSharpV4) ×2 · RCAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AnimeSharpV4\_Fast\_RCAN\_PU](https://openmodeldb.info/models/2x-AnimeSharpV4-Fast-RCAN-PU) ×2 · RCAN · Kim2091 · CC-BY-NC-SA-4.0
+- [AniScale](https://openmodeldb.info/models/2x-AniScale) ×2 · Compact · Sirosky · CC-BY-NC-4.0
+- [AniScale-2-Compact](https://openmodeldb.info/models/2x-AniScale-2-Compact) ×2 · Compact · Sirosky · CC-BY-NC-4.0
+- [AniScale-2-DITN](https://openmodeldb.info/models/2x-AniScale-2-DITN) ×2 · DITN · Sirosky · CC-BY-NC-4.0
+- [AniScale-2-ESRGAN](https://openmodeldb.info/models/2x-AniScale-2-ESRGAN) ×2 · ESRGAN · Sirosky · CC-BY-NC-4.0
+- [AniScale-2-ESRGAN-Lite](https://openmodeldb.info/models/2x-AniScale-2-ESRGAN-Lite) ×2 · ESRGAN · Sirosky · CC-BY-NC-4.0
+- [AniScale-2-OmniSR](https://openmodeldb.info/models/2x-AniScale-2-OmniSR) ×2 · OmniSR · Sirosky · CC-BY-NC-4.0
+- [AniSD Suite (Multiple Models)](https://openmodeldb.info/models/2x-AniSD-Suite) ×2 · SPAN · Sirosky · CC-BY-NC-4.0
+- [AstroManLite](https://openmodeldb.info/models/2x-AstroManLite) ×2 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [AstroManPlus 262k](https://openmodeldb.info/models/2x-AstroManPlus-262k) ×2 · ESRGAN · SaurusX · CC-BY-4.0
+- [ATLA KORRA](https://openmodeldb.info/models/2x-ATLA-KORRA) ×2 · ESRGAN · aptitude · WTFPL
+- [BIGOLDIES](https://openmodeldb.info/models/2x-BIGOLDIES) ×2 · ESRGAN · solidd93110 · CC-BY-NC-SA-4.0
+- [BooruGan 600k](https://openmodeldb.info/models/4x-BooruGan-600k) ×4 · ESRGAN · Tal · WTFPL
+- [BooruGan 650k](https://openmodeldb.info/models/4x-BooruGan-650k) ×4 · ESRGAN · Tal · WTFPL
+- [BoyMeBob Redux](https://openmodeldb.info/models/8x-BoyMeBob-Redux) ×8 · ESRGAN+ · Joey · CC-BY-NC-SA-4.0
+- [Bubble AnimeScale Compact v1](https://openmodeldb.info/models/2x-Bubble-AnimeScale-Compact-v1) ×2 · Compact · Bubblemint#6472 · CC-BY-NC-SA-4.0
+- [Bubble AnimeScale SwinIR Small v1](https://openmodeldb.info/models/2x-Bubble-AnimeScale-SwinIR-Small-v1) ×2 · SwinIR · Bubblemint#6472 · CC-BY-NC-SA-4.0
+- [Byousoku 5 Centimeter](https://openmodeldb.info/models/2x-Byousoku-5-Centimeter) ×2 · ESRGAN · Mystery\_Bullet#0642 (Shady Adel) · GPL-3.0
+- [CGIMaster v1](https://openmodeldb.info/models/2x-CGIMaster-v1) ×2 · ESRGAN · Madiator · GPL-3.0
+- [Comic Book](https://openmodeldb.info/models/4x-Comic-Book) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [detoon](https://openmodeldb.info/models/4x-detoon) ×4 · ESRGAN · LyonHrt · no licence stated
+- [detoon alt](https://openmodeldb.info/models/4x-detoon-alt) ×4 · ESRGAN · LyonHrt · no licence stated
+- [DigiPaint](https://openmodeldb.info/models/4x-DigiPaint) ×4 · ESRGAN · Rastrum · CC0-1.0
+- [Digital Pokémon-Large](https://openmodeldb.info/models/2x-DigitalPokemon-l) ×2 · OmniSR · pokepress · MIT
+- [Digital Pokémon-Small](https://openmodeldb.info/models/2x-DigitalPokemon-s) ×2 · Compact · pokepress · MIT
+- [DigitalFake 2.1](https://openmodeldb.info/models/4x-DigitalFake-2-1) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [DigitalFilmV5 Lite](https://openmodeldb.info/models/2x-DigitalFilmV5-Lite) ×2 · ESRGAN · OptimusPrimal · WTFPL
+- [DigitalFlim SuperUltraCompact](https://openmodeldb.info/models/2x-DigitalFlim-SuperUltraCompact) ×2 · Compact · Zarxrax · WTFPL
+- [Digitoon Lite](https://openmodeldb.info/models/2x-DigitoonLite) ×2 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [Drawimation compact](https://openmodeldb.info/models/4x-Drawimation-compact) ×4 · Compact · asterixcool · CC-BY-SA-4.0
+- [escale](https://openmodeldb.info/models/4x-escale) ×4 · ESRGAN · katoumegumi\_ · WTFPL
+- [eula\_anifilm v1](https://openmodeldb.info/models/4x-eula-anifilm-v1) ×4 · ESRGAN · end user license agreement#9756 · CC-BY-NC-SA-4.0
+- [Eva16Lite 201k](https://openmodeldb.info/models/2x-Eva16Lite-201k) ×2 · ESRGAN · SaurusX · CC-BY-4.0
+- [Eva16Lite 64k](https://openmodeldb.info/models/2x-Eva16Lite-64k) ×2 · ESRGAN · SaurusX · CC-BY-4.0
+- [Evangelion dat2](https://openmodeldb.info/models/2x-Evangelion-dat2) ×2 · DAT · Helaman · CC-BY-4.0
+- [Falcon Fanart](https://openmodeldb.info/models/4x-Falcon-Fanart) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [Fallin Soft](https://openmodeldb.info/models/2x-Fallin-Soft) ×2 · CUGAN · renarchi · CC-BY-4.0
+- [Fallin Strong](https://openmodeldb.info/models/2x-Fallin-Strong) ×2 · CUGAN · renarchi · CC-BY-4.0
+- [Fatal\_Anime](https://openmodeldb.info/models/4x-Fatal-Anime) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [FatalimiX](https://openmodeldb.info/models/4x-FatalimiX) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [FatePlus Compact](https://openmodeldb.info/models/4x-FatePlusCompact) ×4 · Compact · Kim2091 · CC-BY-NC-SA-4.0
+- [FatePlus-lite](https://openmodeldb.info/models/4x-FatePlus-lite) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [fidelbd pokemodel](https://openmodeldb.info/models/2x-fidelbd-pokemodel) ×2 · ESRGAN · Neo-Raws#4055 · WTFPL
+- [Futsuu Anime](https://openmodeldb.info/models/2x-Futsuu-Anime) ×2 · Compact · Zarxrax · WTFPL
+- [GarfieldJr\_span](https://openmodeldb.info/models/2x-GarfieldJr-span) ×2 · SPAN · evA-01 · CC-BY-NC-SA-4.0
+- [GT-evA](https://openmodeldb.info/models/2x-GT-evA) ×2 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [GT-v2-evA](https://openmodeldb.info/models/2x-GT-v2-evA) ×2 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [HellinaCel](https://openmodeldb.info/models/4x-HellinaCel) ×4 · ESRGAN · VGDCKeroro · WTFPL
+- [HFA2k](https://openmodeldb.info/models/4x-HFA2k) ×4 · ESRGAN · Helaman · CC-BY-4.0
+- [HFA2k compact multijpg](https://openmodeldb.info/models/2x-HFA2k-compact-multijpg) ×2 · Compact · Helaman · CC-BY-4.0
+- [HFA2k LUDVAE compact](https://openmodeldb.info/models/2x-HFA2k-LUDVAE-compact) ×2 · Compact · Helaman · CC-BY-4.0
+- [HFA2k LUDVAE SPAN](https://openmodeldb.info/models/2x-HFA2k-LUDVAE-SPAN) ×2 · SPAN · Helaman · CC-BY-4.0
+- [HFA2k VCISR GRLGAN ep200](https://openmodeldb.info/models/4x-HFA2k-VCISR-GRLGAN-ep200) ×4 · GRL · Helaman · CC-BY-4.0
+- [HFA2kCompact](https://openmodeldb.info/models/2x-HFA2kCompact) ×2 · Compact · Helaman · CC-BY-4.0
+- [HFA2kShallowESRGAN](https://openmodeldb.info/models/2x-HFA2kShallowESRGAN) ×2 · ESRGAN · Helaman · CC-BY-4.0
+- [HFA2kSPAN](https://openmodeldb.info/models/2x-HFA2kSPAN) ×2 · SPAN · Helaman · CC-BY-4.0
+- [HFA2OmniSR](https://openmodeldb.info/models/2x-HFA2OmniSR) ×2 · OmniSR · Helaman · CC-BY-4.0
+- [HFA2Real CUGAN](https://openmodeldb.info/models/2x-HFA2Real-CUGAN) ×2 · Real-CUGAN · Helaman · CC-BY-4.0
+- [HFA2SwinIR S](https://openmodeldb.info/models/2x-HFA2SwinIR-S) ×2 · SwinIR · Helaman · CC-BY-4.0
+- [Higurashi\_v1\_compact](https://openmodeldb.info/models/2x-Higurashi-v1-compact) ×2 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [KCJPUNK](https://openmodeldb.info/models/4x-KCJPUNK-1) ×4 · ESRGAN · KCJPUNK · CC-BY-NC-SA-4.0
+- [KcjpunkAnime 2.0 Lite](https://openmodeldb.info/models/2x-KcjpunkAnime-2-0-Lite) ×2 · ESRGAN · KCJPUNK · CC-BY-NC-SA-4.0
+- [KemonoScale v2](https://openmodeldb.info/models/2x-KemonoScale-v2) ×2 · ESRGAN · EzoGaming · CC-BY-NC-SA-4.0
+- [LD-Anime Compact](https://openmodeldb.info/models/2x-LD-Anime-Compact) ×2 · Compact · Skr, Zarxrax · CC-BY-NC-SA-4.0
+- [LD-Anime\_Skr v1.0](https://openmodeldb.info/models/2x-LD-Anime-Skr-v1-0) ×2 · ESRGAN · Skr · CC-BY-NC-SA-4.0
+- [Loyaldk Giroro](https://openmodeldb.info/models/2x-Loyaldk-Giroro) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk Giroro](https://openmodeldb.info/models/4x-Loyaldk-Giroro) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk Keroro](https://openmodeldb.info/models/2x-Loyaldk-Keroro) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk Keroro](https://openmodeldb.info/models/4x-Loyaldk-Keroro) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk Kororo](https://openmodeldb.info/models/2x-Loyaldk-Kororo) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk Kororo](https://openmodeldb.info/models/4x-Loyaldk-Kororo) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk LitePony V1.0](https://openmodeldb.info/models/2x-Loyaldk-LitePonyV1-0) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk LitePony V2.0](https://openmodeldb.info/models/2x-Loyaldk-LitePonyV2-0) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk LitePony V2.0](https://openmodeldb.info/models/4x-Loyaldk-LitePonyV2-0) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk MediumPony V2.0](https://openmodeldb.info/models/2x-Loyaldk-MediumPonyV2-0) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk MediumPony V2.0](https://openmodeldb.info/models/4x-Loyaldk-MediumPonyV2-0) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk SuperPony V1.0](https://openmodeldb.info/models/2x-Loyaldk-SuperPonyV1-0) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk SuperPony V2.0](https://openmodeldb.info/models/2x-Loyaldk-SuperPonyV2-0) ×2 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [Loyaldk SuperPony V2.0](https://openmodeldb.info/models/4x-Loyaldk-SuperPonyV2-0) ×4 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [MeguUp](https://openmodeldb.info/models/4x-MeguUp) ×4 · ESRGAN · katoumegumi\_ · GPL-3.0
+- [ModernSpanimationV1](https://openmodeldb.info/models/2x-ModernSpanimationV1) ×2 · SPAN · TNTwise · MIT
+- [muy4\_035\_1](https://openmodeldb.info/models/4x-muy4-035-1) ×4 · ESRGAN · katoumegumi\_ · WTFPL
+- [NMKD UltraYandere](https://openmodeldb.info/models/4x-NMKD-UltraYandere) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD UltraYandere Lite](https://openmodeldb.info/models/4x-NMKD-UltraYandere-Lite) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD YandereNeo (2x)](https://openmodeldb.info/models/2x-NMKD-YandereNeo) ×2 · ESRGAN · Nmkd · WTFPL
+- [NMKD YandereNeo (4x)](https://openmodeldb.info/models/4x-NMKD-YandereNeo) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD YandereNeo Superlite](https://openmodeldb.info/models/4x-NMKD-YandereNeo-Superlite) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD YandereNeo XL](https://openmodeldb.info/models/4x-NMKD-YandereNeo-XL) ×4 · ESRGAN · Nmkd · WTFPL
+- [NumericFrames 2.0](https://openmodeldb.info/models/4x-NumericFrames-2-0) ×4 · ESRGAN · Muf · WTFPL
+- [NumericFrames 2.1-Aggressive](https://openmodeldb.info/models/4x-NumericFrames-2-1-Aggressive) ×4 · ESRGAN · Muf · WTFPL
+- [NumericFrames 2.5](https://openmodeldb.info/models/4x-NumericFrames-2-5) ×4 · ESRGAN · Muf · WTFPL
+- [OLDIES\_ALTERNATIVE\_FINAL](https://openmodeldb.info/models/4x-OLDIES-ALTERNATIVE-FINAL) ×4 · ESRGAN · solidd93110 · CC-BY-NC-SA-4.0
+- [OLDIES\_FINAL](https://openmodeldb.info/models/4x-OLDIESFINAL) ×4 · ESRGAN · solidd93110 · WTFPL
+- [pokemodel lite](https://openmodeldb.info/models/2x-pokemodel-lite) ×2 · ESRGAN · Neo-Raws#4055 · WTFPL
+- [RealESR AnimeVideo v3](https://openmodeldb.info/models/4x-realesr-animevideo-v3) ×4 · Compact · xinntao · BSD-3-Clause
+- [RealESRGAN\_x4Plus Anime 6B](https://openmodeldb.info/models/4x-realesrgan-x4plus-anime-6b) ×4 · ESRGAN · xinntao · BSD-3-Clause
+- [RealESRGANv2 AnimeVideo xs-x2](https://openmodeldb.info/models/2x-realesrganv2-animevideo-xsx2) ×2 · Compact · xinntao · BSD-3-Clause
+- [RealESRGANv2 AnimeVideo xs-x4](https://openmodeldb.info/models/4x-realesrganv2-animevideo-xsx4) ×4 · Compact · xinntao · BSD-3-Clause
+- [SHARP ANIME V1](https://openmodeldb.info/models/2x-SHARP-ANIME-V1) ×2 · ESRGAN · solidd93110 · CC-BY-NC-SA-4.0
+- [SHARP ANIME V2](https://openmodeldb.info/models/2x-SHARP-ANIME-V2) ×2 · ESRGAN · solidd93110 · CC-BY-NC-SA-4.0
+- [smbss-2x (large)](https://openmodeldb.info/models/2x-smbss-l) ×2 · ESRGAN · pokepress · Apache-2.0
+- [smbss-2x (medium)](https://openmodeldb.info/models/2x-smbss-m) ×2 · Compact · pokepress · Apache-2.0
+- [smbss-2x (small)](https://openmodeldb.info/models/2x-smbss) ×2 · Compact · pokepress · Apache-2.0
+- [Sol Levante NTSC2HD](https://openmodeldb.info/models/4x-Sol-Levante-NTSC2HD) ×4 · ESRGAN · PHEONiX · Unlicense
+- [SpongeBob](https://openmodeldb.info/models/4x-SpongeBob) ×4 · ESRGAN · Joey · CC-BY-NC-4.0
+- [Spongebob v6](https://openmodeldb.info/models/4x-Spongebob-v6) ×4 · ESRGAN · Joey · CC-BY-NC-4.0
+- [Spongebob v6 De-Quantize](https://openmodeldb.info/models/4x-Spongebob-v6-De-Quantize) ×4 · ESRGAN · Joey · CC-BY-NC-4.0
+- [Spongebob v6 Deblur](https://openmodeldb.info/models/4x-Spongebob-v6-Deblur) ×4 · ESRGAN · Joey · CC-BY-NC-4.0
+- [SpongeBob-Reloaded](https://openmodeldb.info/models/4x-SpongeBob-Reloaded) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [SpongeBob-Reloaded-SWAG](https://openmodeldb.info/models/4x-SpongeBob-Reloaded-SWAG) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [SpongeBob.CEL.2.HD.125ki.499e-PHOENiX](https://openmodeldb.info/models/4x-SpongeBob-CEL-2-HD-PHOENiX) ×4 · ESRGAN · PHEONiX · GPL-3.0
+- [StarSample V1.0](https://openmodeldb.info/models/2x-MLP-StarSample-V1-0) ×2 · Compact · .derpy. · CC0-1.0
+- [StarSample V2.0](https://openmodeldb.info/models/2x-StarSample-V2) ×2 · ESRGAN · .derpy. · CC-BY-NC-SA-4.0
+- [StarSample V2.0 HQ](https://openmodeldb.info/models/2x-StarSample-V2-HQ) ×2 · HAT · .derpy. · CC-BY-NC-SA-4.0
+- [StarSample V2.0 Lite](https://openmodeldb.info/models/2x-StarSample-V2-Lite) ×2 · SPAN · .derpy. · CC-BY-NC-SA-4.0
+- [sudo RealESRGAN2x](https://openmodeldb.info/models/2x-sudo-RealESRGAN) ×2 · ESRGAN · sudo rm -rf / --no-preserve-root#8353 · CC-BY-NC-SA-4.0
+- [sudo RealESRGAN2x Dropout](https://openmodeldb.info/models/2x-sudo-RealESRGAN-Dropout) ×2 · ESRGAN · sudo rm -rf / --no-preserve-root#8353 · CC-BY-NC-SA-4.0
+- [sudo UltraCompact](https://openmodeldb.info/models/2x-sudo-UltraCompact) ×2 · Compact · sudo rm -rf / --no-preserve-root#8353 · CC-BY-NC-SA-4.0
+- [sudo\_shuffle\_cugan\_9.584.969](https://openmodeldb.info/models/2x-sudo-shuffle-cugan-9-584-969) ×2 · CUGAN · sudo rm -rf / --no-preserve-root#8353 · no licence stated
+- [SwatKats](https://openmodeldb.info/models/2x-SwatKats) ×2 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [Training4Melozard Anime](https://openmodeldb.info/models/4x-Training4Melozard-Anime) ×4 · ESRGAN · Joey · WTFPL
+- [UltraSharpV2](https://openmodeldb.info/models/4x-UltraSharpV2) ×4 · DAT · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScale CartoonRestore Lite](https://openmodeldb.info/models/2x-UniScale-CartoonRestore-lite) ×2 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Waifaux NL3 SRResNet](https://openmodeldb.info/models/2x-Waifaux-NL3-SRResNet) ×2 · SRResNet · Joey · CC-BY-NC-SA-4.0
+- [Waifaux NL3 SuperLite](https://openmodeldb.info/models/2x-Waifaux-NL3-SuperLite) ×2 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [WaifuGAN v3](https://openmodeldb.info/models/4x-WaifuGAN-v3) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [Where On Earth-Upscale-Large](https://openmodeldb.info/models/2x-Where-On-Earth-Upscale-Large) ×2 · OmniSR · pokepress · MIT
+- [Where On Earth-Upscale-Small](https://openmodeldb.info/models/2x-Where-On-Earth-Upscale-Small) ×2 · Compact · pokepress · MIT
+
+### Manga and comics (23)
+
+- [2x Manga Ora](https://openmodeldb.info/models/2x-Manga-Ora) ×2 · DAT · Ora, null · CC-BY-NC-SA-4.0
+- [4xReal\_SSDIR\_DAT\_GAN](https://openmodeldb.info/models/4x-Real-SSDIR-DAT-GAN) ×4 · DAT · Helaman · CC-BY-4.0
+- [DWTP DP dat2 beta](https://openmodeldb.info/models/4x-DWTP-DP-dat2-beta) ×4 · DAT · umzi.x.dead · CC-BY-4.0
+- [DWTP DS dat2 v1](https://openmodeldb.info/models/4x-DWTP-DS-dat2-v1) ×4 · DAT · umzi.x.dead · CC-BY-4.0
+- [DWTP ds esrgan 5](https://openmodeldb.info/models/4x-DWTP-ds-esrgan-5) ×4 · ESRGAN · umzi.x.dead · no licence stated
+- [DWTP\_descreenton\_H\_esrgan](https://openmodeldb.info/models/4x-DWTP-descreenton-H-esrgan) ×4 · ESRGAN · umzi.x.dead · CC-BY-4.0
+- [DWTP\_descreenton\_VH4](https://openmodeldb.info/models/4x-DWTP-descreenton-VH4) ×4 · OmniSR · umzi.x.dead · CC-BY-4.0
+- [DWTP\_descreenton\_VL4](https://openmodeldb.info/models/4x-DWTP-descreenton-VL4) ×4 · OmniSR · umzi.x.dead · CC-BY-4.0
+- [eula digimanga bw v1](https://openmodeldb.info/models/4x-eula-digimanga-bw-v1) ×4 · ESRGAN · end user license agreement#9756 · CC-BY-NC-SA-4.0
+- [eula digimanga bw v2 nc1](https://openmodeldb.info/models/4x-eula-digimanga-bw-v2-nc1) ×4 · ESRGAN · end user license agreement#9756 · CC-BY-NC-SA-4.0
+- [eula digimanga MiA 65k](https://openmodeldb.info/models/4x-eula-digimanga-MiA-65k) ×4 · ESRGAN · end user license agreement#9756 · CC-BY-NC-SA-4.0
+- [Fatality 1](https://openmodeldb.info/models/4x-Fatality) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Fatality Comix](https://openmodeldb.info/models/4x-Fatality-Comix) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Fatality Comix MK3](https://openmodeldb.info/models/4x-Fatality-Comix-MK3) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [FSDedither Manga](https://openmodeldb.info/models/4x-FSDedither-Manga) ×4 · ESRGAN · Jacob · GPL-3.0
+- [FSMangaV2](https://openmodeldb.info/models/4x-FSMangaV2) ×4 · ESRGAN · Jacob · CC-BY-NC-SA-4.0
+- [IllustrationJaNai\_V1\_DAT2](https://openmodeldb.info/models/4x-IllustrationJaNai-V1-DAT2) ×4 · DAT · the database · CC-BY-NC-SA-4.0
+- [IllustrationJaNai\_V1\_ESRGAN](https://openmodeldb.info/models/4x-IllustrationJaNai-V1-ESRGAN) ×4 · ESRGAN · the database · CC-BY-NC-SA-4.0
+- [Manga109Attempt](https://openmodeldb.info/models/4x-Manga109Attempt) ×4 · ESRGAN · Kingdomakrillic · CC-BY-4.0
+- [MangaScaleV3](https://openmodeldb.info/models/2x-MangaScaleV3) ×2 · ESRGAN+ · Bunzero++ · CC-BY-NC-SA-4.0
+- [wtp manga p omni](https://openmodeldb.info/models/4x-wtp-manga-p-omni) ×4 · OmniSR · umzi.x.dead · CC-BY-4.0
+- [WTP UDS Esrgan](https://openmodeldb.info/models/4x-WTP-UDS-Esrgan) ×4 · ESRGAN · umzi.x.dead · CC-BY-4.0
+- [wtp\_descreentone](https://openmodeldb.info/models/4x-wtp-descreentone) ×4 · OmniSR · umzi.x.dead · no licence stated
+
+### Games and textures (91)
+
+- [2xAoMR\_mosr](https://openmodeldb.info/models/2x-AoMR-mosr) ×2 · MoSR · Helaman · CC-BY-4.0
+- [4x-PBRify\_RPLKSRd\_V3](https://openmodeldb.info/models/4x-PBRify-RPLKSRd-V3) ×4 · RealPLKSR_dysample · Kim2091 · CC0-1.0
+- [4x-PBRify\_UpscalerDAT2\_V1](https://openmodeldb.info/models/4x-PBRify-UpscalerDAT2-V1) ×4 · DAT · Kim2091 · CC0-1.0
+- [4x-PBRify\_UpscalerSIR-M\_V2](https://openmodeldb.info/models/4x-PBRify-UpscalerSIR-M-V2) ×4 · SwinIR · Kim2091 · CC0-1.0
+- [4x-PBRify\_UpscalerSPANV4](https://openmodeldb.info/models/4x-PBRify-UpscalerSPANV4) ×4 · SPAN · Kim2091 · CC0-1.0
+- [4xTextureDAT2\_otf](https://openmodeldb.info/models/4x-TextureDAT2-otf) ×4 · DAT · Helaman · CC-BY-4.0
+- [4xTextures\_GTAV\_rgt-s](https://openmodeldb.info/models/4x-Textures-GTAV-rgt-s) ×4 · RGT · Helaman · CC-BY-4.0
+- [4xTextures\_GTAV\_rgt-s\_dither](https://openmodeldb.info/models/4x-Textures-GTAV-rgt-s-dither) ×4 · RGT · Helaman · CC-BY-4.0
+- [ArtStation1337](https://openmodeldb.info/models/4x-ArtStation1337) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [ArtStation1337 Bloom](https://openmodeldb.info/models/4x-ArtStation1337-Bloom) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [ArtStation1337 Dedither](https://openmodeldb.info/models/4x-ArtStation1337-Dedither) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [ArtStation1337 Dedither v2](https://openmodeldb.info/models/4x-ArtStation1337-Dedither-v2) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [ArtStation1337 Diffuse](https://openmodeldb.info/models/4x-ArtStation1337-Diffuse) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [ArtStation1337 v2](https://openmodeldb.info/models/4x-ArtStation1337-v2) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [Arzenal v1.1](https://openmodeldb.info/models/8x-Arzenal-v1-1) ×8 · ESRGAN · ComputerK · CC-BY-NC-SA-4.0
+- [BigFArt](https://openmodeldb.info/models/4x-BigFArt) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFArt Bang1](https://openmodeldb.info/models/4x-BigFArt-Bang1) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFArt Base](https://openmodeldb.info/models/4x-BigFArt-Base) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFArt Blend](https://openmodeldb.info/models/4x-BigFArt-Blend) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFArt Detail](https://openmodeldb.info/models/4x-BigFArt-Detail) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BigFArt Fine](https://openmodeldb.info/models/4x-BigFArt-Fine) ×4 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [BS\_ScreenBooster\_SPSR](https://openmodeldb.info/models/4x-BS-ScreenBooster-SPSR) ×4 · SPSR · BlackScout · CC-BY-NC-SA-4.0
+- [BSDeviance](https://openmodeldb.info/models/4x-BS-Deviance) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [BSDevianceMIP](https://openmodeldb.info/models/4x-BS-DevianceMIP) ×4 · ESRGAN · BlackScout · GPL-3.0
+- [deviantPixelHD](https://openmodeldb.info/models/4x-deviantPixelHD) ×4 · ESRGAN · raulsangonzalo · CC-BY-NC-4.0
+- [Fabric](https://openmodeldb.info/models/4x-Fabric) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Fabric-Alt](https://openmodeldb.info/models/4x-Fabric-Alt) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Faithful](https://openmodeldb.info/models/2x-Faithful) ×2 · ESRGAN · Joey · CC-BY-NC-4.0
+- [Faithful Lite](https://openmodeldb.info/models/2x-Faithful-Lite) ×2 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [FaithfulSPSR](https://openmodeldb.info/models/2x-FaithfulSPSR) ×2 · SPSR · Joey · CC-BY-NC-SA-4.0
+- [FakeFaith Lite](https://openmodeldb.info/models/2x-FakeFaith-Lite) ×2 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [Fallout Weapons (Fallout 4 Weapons?)](https://openmodeldb.info/models/4x-Fallout-Weapons) ×4 · ESRGAN · Bob · CC-BY-NC-SA-4.0
+- [Fallout Weapons V2](https://openmodeldb.info/models/4x-Fallout-Weapons-V2) ×4 · ESRGAN · Bob · CC-BY-NC-SA-4.0
+- [Fatal Pixels](https://openmodeldb.info/models/4x-Fatal-Pixels) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Fatality MK2](https://openmodeldb.info/models/4x-Fatality-MK2) ×4 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [FireAlpha](https://openmodeldb.info/models/4x-FireAlpha) ×4 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [Forest](https://openmodeldb.info/models/4x-Forest) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [FSDedither Riven](https://openmodeldb.info/models/4x-FSDedither-Riven) ×4 · ESRGAN · Jacob · GPL-3.0
+- [GameAI 1.0](https://openmodeldb.info/models/4x-GameAI-1-0) ×4 · ESRGAN · Tal · WTFPL
+- [GameAI 2.0](https://openmodeldb.info/models/4x-GameAI-2-0) ×4 · ESRGAN · Tal · WTFPL
+- [GameUp-TSCUNet](https://openmodeldb.info/models/2x-GameUp-TSCUNet) ×2 · TSCUNet · Kim2091 · CC-BY-NC-SA-4.0
+- [GameUpV2-TSCUNet](https://openmodeldb.info/models/2x-GameUpV2-TSCUNet) ×2 · TSCUNet · Kim2091 · CC-BY-NC-SA-4.0
+- [GameUpV2-TSCUNet-Small](https://openmodeldb.info/models/2x-GameUpV2-TSCUNet-Small) ×2 · TSCUNet · Kim2091 · CC-BY-NC-SA-4.0
+- [Gen5 Alpha](https://openmodeldb.info/models/2x-Gen5-Alpha) ×2 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [Ground](https://openmodeldb.info/models/4x-Ground) ×4 · ESRGAN · tldr\_coder · WTFPL
+- [HDCube](https://openmodeldb.info/models/4x-HDCube) ×4 · ESRGAN · Venomalia · CC0-1.0
+- [HDCube Compact](https://openmodeldb.info/models/2x-HDCube-Compact) ×2 · Compact · Venomalia · CC-BY-4.0
+- [HDCube2](https://openmodeldb.info/models/4x-HDCube2) ×4 · ESRGAN · Venomalia · CC-BY-NC-SA-4.0
+- [HDCube3](https://openmodeldb.info/models/4x-HDCube3) ×4 · ESRGAN · Venomalia · CC-BY-NC-SA-4.0
+- [HugePaint](https://openmodeldb.info/models/8x-HugePaint) ×8 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [HugePeeps v1](https://openmodeldb.info/models/8x-HugePeeps-v1) ×8 · ESRGAN · DinJerr · CC-BY-NC-4.0
+- [Lady0101](https://openmodeldb.info/models/4x-Lady0101) ×4 · ESRGAN · DinJerr · no licence stated
+- [Link](https://openmodeldb.info/models/4x-Link) ×4 · ESRGAN · Fielran#1024 · GPL-3.0
+- [Map](https://openmodeldb.info/models/4x-Map) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [MinecraftAlphaUpscaler with Good data](https://openmodeldb.info/models/4x-MinecraftAlphaUpscaler-with-Good-data) ×4 · ESRGAN · Washed Up · GPL-3.0
+- [Minepack](https://openmodeldb.info/models/4x-Minepack) ×4 · ESRGAN · BlackScout · CC-BY-NC-SA-4.0
+- [Morrowind 2.0](https://openmodeldb.info/models/4x-Morrowind-2-0) ×4 · ESRGAN · mkultra · CC-BY-NC-SA-4.0
+- [Morrowind Mixed](https://openmodeldb.info/models/4x-Morrowind-Mixed) ×4 · ESRGAN · mkultra · CC-BY-NC-SA-4.0
+- [MS Unpainter](https://openmodeldb.info/models/8x-MS-Unpainter) ×8 · ESRGAN · FoolhardyVEVO · CC-BY-NC-SA-4.0
+- [MS Unpainter De-Dither](https://openmodeldb.info/models/8x-MS-Unpainter-De-Dither) ×8 · ESRGAN · FoolhardyVEVO · CC-BY-NC-SA-4.0
+- [Normal RG0](https://openmodeldb.info/models/4x-Normal-RG0) ×4 · ESRGAN · RunDevelopment · CC0-1.0
+- [Normal RG0 BC1](https://openmodeldb.info/models/4x-Normal-RG0-BC1) ×4 · ESRGAN · RunDevelopment · CC0-1.0
+- [Normal RG0 BC7](https://openmodeldb.info/models/4x-Normal-RG0-BC7) ×4 · ESRGAN · RunDevelopment · CC0-1.0
+- [NXbrz](https://openmodeldb.info/models/4x-NXbrz) ×4 · ESRGAN · Archerpolation · CC-BY-NC-SA-4.0
+- [PackCraft v4](https://openmodeldb.info/models/4x-PackCraft-v4) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [PBRify\_UpscalerV4](https://openmodeldb.info/models/4x-PBRify-UpscalerV4) ×4 · DAT · Kim2091 · CC0-1.0
+- [PixelPerfectV4](https://openmodeldb.info/models/4x-PixelPerfectV4) ×4 · ESRGAN · Mutin Choler · WTFPL
+- [PocketMonsters-Alpha](https://openmodeldb.info/models/4x-PocketMonsters-Alpha) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [RealisticRescaler](https://openmodeldb.info/models/4x-RealisticRescaler) ×4 · ESRGAN · Mutin Choler · WTFPL
+- [Rebout](https://openmodeldb.info/models/4x-Rebout) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [Rebout Blend](https://openmodeldb.info/models/4x-Rebout-Blend) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [scalenx](https://openmodeldb.info/models/4x-scalenx) ×4 · ESRGAN · LyonHrt · CC-BY-NC-4.0
+- [ScreenBooster V2](https://openmodeldb.info/models/4x-ScreenBooster-V2) ×4 · ESRGAN · BlackScout · CC-BY-NC-SA-4.0
+- [Skyrim Alpha](https://openmodeldb.info/models/4x-Skyrim-Alpha) ×4 · ESRGAN · Deorder · CC0-1.0
+- [Skyrim Armory](https://openmodeldb.info/models/4x-Skyrim-Armory) ×4 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [Skyrim Misc](https://openmodeldb.info/models/4x-Skyrim-Misc) ×4 · ESRGAN · Deorder · CC0-1.0
+- [SmoothRealism](https://openmodeldb.info/models/4x-SmoothRealism) ×4 · ESRGAN · Joey · CC-BY-NC-4.0
+- [Sphax Alpha NN](https://openmodeldb.info/models/8x-Sphax-Alpha-NN) ×8 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [Struzan](https://openmodeldb.info/models/4x-Struzan) ×4 · ESRGAN · Laserschwert · CC-BY-NC-SA-4.0
+- [ThiefGold](https://openmodeldb.info/models/4x-ThiefGold) ×4 · ESRGAN · Akven · no licence stated
+- [ThiefGoldMod](https://openmodeldb.info/models/4x-ThiefGoldMod) ×4 · ESRGAN · Akven · no licence stated
+- [Trixie](https://openmodeldb.info/models/4x-Trixie) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [UltraFArt v3](https://openmodeldb.info/models/4x-UltraFArt-v3) ×4 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [UltraFArt v3 Fine](https://openmodeldb.info/models/4x-UltraFArt-v3-Fine) ×4 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [UltraFArt v3 Photo](https://openmodeldb.info/models/4x-UltraFArt-v3-Photo) ×4 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [UltraFArt v3 Smooth](https://openmodeldb.info/models/4x-UltraFArt-v3-Smooth) ×4 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [VolArt](https://openmodeldb.info/models/4x-VolArt) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [VolArtNR](https://openmodeldb.info/models/4x-VolArtNR) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Wood BC1](https://openmodeldb.info/models/4x-Wood-BC1) ×4 · ESRGAN · RunDevelopment · CC0-1.0
+- [xbrz](https://openmodeldb.info/models/4x-xbrz) ×4 · ESRGAN · LyonHrt · CC-BY-NC-4.0
+- [xbrz+dd](https://openmodeldb.info/models/4x-xbrz-dd) ×4 · ESRGAN · LyonHrt · CC-BY-NC-4.0
+
+### All-round (48)
+
+- [2xLexicaRRDBNet](https://openmodeldb.info/models/2x-LexicaRRDBNet) ×2 · ESRGAN · Helaman · CC-BY-4.0
+- [2xLexicaRRDBNet\_Sharp](https://openmodeldb.info/models/2x-LexicaRRDBNet-Sharp) ×2 · ESRGAN · Helaman · CC-BY-4.0
+- [2xLexicaSwinIR](https://openmodeldb.info/models/2x-LexicaSwinIR) ×2 · SwinIR · Helaman · CC-BY-4.0
+- [4xLexicaHAT](https://openmodeldb.info/models/4x-LexicaHAT) ×4 · HAT · Helaman · CC-BY-4.0
+- [BSTexty](https://openmodeldb.info/models/2x-BSTexty) ×2 · ESRGAN · BlackScout · GPL-3.0
+- [BSWolly](https://openmodeldb.info/models/2x-BS-Wolly) ×2 · ESRGAN · BlackScout · GPL-3.0
+- [CountryRoads](https://openmodeldb.info/models/4x-CountryRoads) ×4 · ESRGAN · EzoGaming · WTFPL
+- [DAT\_x4](https://openmodeldb.info/models/4x-DAT) ×4 · DAT · Zheng Chen · Apache-2.0
+- [DeGif](https://openmodeldb.info/models/2x-DeGif) ×2 · ESRGAN · Nmkd · WTFPL
+- [DigiGradients Lite](https://openmodeldb.info/models/2x-DigiGradients-Lite) ×2 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [DWTP DS dat2 v3](https://openmodeldb.info/models/4x-DWTP-DS-dat2-v3) ×4 · DAT · umzi.x.dead · CC-BY-4.0
+- [DWTP DS dat2 v3 2](https://openmodeldb.info/models/4x-DWTP-DS-dat2-v3-2) ×4 · DAT · umzi.x.dead · CC-BY-4.0
+- [FSDedither](https://openmodeldb.info/models/4x-FSDedither) ×4 · ESRGAN · Jacob · GPL-3.0
+- [FuzzyBox](https://openmodeldb.info/models/4x-FuzzyBox) ×4 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [HAT-L\_SRx4\_ImageNet-pretrain](https://openmodeldb.info/models/4x-HAT-L-SRx4-ImageNet-pretrain) ×4 · HAT · XPixelGroup · Apache-2.0
+- [HAT-S\_SRx4](https://openmodeldb.info/models/4x-HAT-S-SRx4) ×4 · HAT · XPixelGroup · Apache-2.0
+- [Jaypeg90](https://openmodeldb.info/models/4x-Jaypeg90) ×4 · ESRGAN · Jacob · GPL-3.0
+- [LADDIER1](https://openmodeldb.info/models/4x-LADDIER1) ×4 · ESRGAN · Alexander Syring · no licence stated
+- [LexicaDAT2\_otf](https://openmodeldb.info/models/4x-LexicaDAT2-otf) ×4 · DAT · Helaman · CC-BY-4.0
+- [Lollypop](https://openmodeldb.info/models/4x-Lollypop) ×4 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [NMKD PatchySharp](https://openmodeldb.info/models/4x-NMKD-PatchySharp) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD Siax ("CX")](https://openmodeldb.info/models/4x-NMKD-Siax-CX) ×4 · ESRGAN · Nmkd · WTFPL
+- [NMKD Typescale](https://openmodeldb.info/models/8x-NMKD-Typescale) ×8 · ESRGAN · Nmkd · WTFPL
+- [NomosUni compact otf medium](https://openmodeldb.info/models/2x-NomosUni-compact-otf-medium) ×2 · Compact · Helaman · CC-BY-4.0
+- [NomosUni esrgan multijpg](https://openmodeldb.info/models/2x-NomosUni-esrgan-multijpg) ×2 · ESRGAN · Helaman · CC-BY-4.0
+- [NomosUni rgt multijpg](https://openmodeldb.info/models/4x-NomosUni-rgt-multijpg) ×4 · RGT · Helaman · CC-BY-4.0
+- [NomosUni rgt s multijpg](https://openmodeldb.info/models/4x-NomosUni-rgt-s-multijpg) ×4 · RGT · Helaman · CC-BY-4.0
+- [NomosUni span multijpg ldl](https://openmodeldb.info/models/2x-NomosUni-span-multijpg-ldl) ×2 · SPAN · Helaman · CC-BY-4.0
+- [NomosUniDAT2 multijpg ldl](https://openmodeldb.info/models/4x-NomosUniDAT2-multijpg-ldl) ×4 · DAT · Helaman · CC-BY-4.0
+- [NomosUniDAT2 multijpg ldl sharp](https://openmodeldb.info/models/4x-NomosUniDAT2-multijpg-ldl-sharp) ×4 · DAT · Helaman · CC-BY-4.0
+- [realesrgan-x4minus](https://openmodeldb.info/models/4x-realesrgan-x4minus) ×4 · ESRGAN · DinJerr · WTFPL
+- [Rek's Effeks Photoanime v2](https://openmodeldb.info/models/4x-Rek-s-Effeks-Photoanime-v2) ×4 · ESRGAN · Rek · GPL-3.0
+- [Remacri](https://openmodeldb.info/models/4x-Remacri) ×4 · ESRGAN · FoolhardyVEVO · CC-BY-NC-SA-4.0
+- [SGI](https://openmodeldb.info/models/4x-SGI) ×4 · ESRGAN · ChrisNonyminus · GPL-3.0
+- [Text2HD v.1](https://openmodeldb.info/models/2x-Text2HD-v-1) ×2 · RealPLKSR · asterixcool · CC-BY-SA-4.0
+- [UltraSharp](https://openmodeldb.info/models/4x-UltraSharp) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScale Balanced](https://openmodeldb.info/models/4x-UniScale-Balanced) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScale Restore](https://openmodeldb.info/models/4x-UniScale-Restore) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScale Strong](https://openmodeldb.info/models/4x-UniScale-Strong) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScaleNR Balanced](https://openmodeldb.info/models/4x-UniScaleNR-Balanced) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScaleNR Strong](https://openmodeldb.info/models/4x-UniScaleNR-Strong) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScaleV2 Moderate](https://openmodeldb.info/models/4x-UniScaleV2-Moderate) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScaleV2 Sharp](https://openmodeldb.info/models/4x-UniScaleV2-Sharp) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniScaleV2 Soft](https://openmodeldb.info/models/4x-UniScaleV2-Soft) ×4 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [UniversalUpscalerV2 Neutral](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Neutral) ×4 · ESRGAN · Mutin Choler · WTFPL
+- [UniversalUpscalerV2 Sharp](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Sharp) ×4 · ESRGAN · Mutin Choler · WTFPL
+- [UniversalUpscalerV2 Sharper](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Sharper) ×4 · ESRGAN · Mutin Choler · WTFPL
+- [WTP ColorDS](https://openmodeldb.info/models/4x-WTP-ColorDS) ×4 · ESRGAN · umzi.x.dead · CC-BY-4.0
+
+### Repair at the same size (×1) (151)
+
+- [1x BW Denoise](https://openmodeldb.info/models/1x-BW-Denoise) ×1 · Compact · Loganavter · CC-BY-NC-SA-4.0
+- [1x Manhwa Null](https://openmodeldb.info/models/1x-Manhwa-Null) ×1 · ESRGAN · null · CC-BY-NC-SA-4.0
+- [1x RGB max Denoise](https://openmodeldb.info/models/1x-RGB-max-Denoise) ×1 · Compact · Loganavter · CC-BY-NC-SA-4.0
+- [1x-PBRify\_Height](https://openmodeldb.info/models/1x-PBRify-Height) ×1 · SPAN · Kim2091 · CC0-1.0
+- [1x-PBRify\_NormalV3](https://openmodeldb.info/models/1x-PBRify-NormalV3) ×1 · SPAN · Kim2091 · CC0-1.0
+- [1x-PBRify\_RoughnessV2.pth](https://openmodeldb.info/models/1x-PBRify-RoughnessV2) ×1 · SPAN · Kim2091 · CC0-1.0
+- [1xDeH264\_realplksr](https://openmodeldb.info/models/1x-DeH264-realplksr) ×1 · RealPLKSR · Helaman · CC-BY-4.0
+- [1xDeJPG\_realplksr\_otf](https://openmodeldb.info/models/1x-DeJPG-realplksr-otf) ×1 · RealPLKSR · Helaman · CC-BY-4.0
+- [1xDeNoise\_realplksr\_otf](https://openmodeldb.info/models/1x-DeNoise-realplksr-otf) ×1 · RealPLKSR · Helaman · CC-BY-4.0
+- [1xSkinContrast-High-SuperUltraCompact](https://openmodeldb.info/models/1x-SkinContrast-High-SuperUltraCompact) ×1 · Compact · Brigadeiro · CC0-1.0
+- [1xSkinContrast-HighAlternative-SuperUltraCompact](https://openmodeldb.info/models/1x-SkinContrast-HighAlternative-SuperUltraCompact) ×1 · Compact · Brigadeiro · CC0-1.0
+- [1xSkinContrast-SuperUltraCompact](https://openmodeldb.info/models/1x-SkinContrast-SuperUltraCompact) ×1 · Compact · Brigadeiro · CC0-1.0
+- [AnimeUndeint Compact](https://openmodeldb.info/models/1x-AnimeUndeint-Compact) ×1 · Compact · Zarxrax · WTFPL
+- [Anti Aliasing](https://openmodeldb.info/models/1x-Anti-Aliasing) ×1 · ESRGAN · Twittman · CC-BY-NC-4.0
+- [Archiver AntiLines](https://openmodeldb.info/models/1x-Archiver-AntiLines) ×1 · ESRGAN · Loganavter · MIT
+- [Archiver Medium](https://openmodeldb.info/models/1x-Archiver-Medium) ×1 · ESRGAN · Loganavter · MIT
+- [Archiver RGB](https://openmodeldb.info/models/1x-Archiver-RGB) ×1 · ESRGAN · Loganavter · MIT
+- [Archiver Rough](https://openmodeldb.info/models/1x-Archiver-Rough) ×1 · ESRGAN · Loganavter · MIT
+- [Archiver Soft](https://openmodeldb.info/models/1x-Archiver-Soft) ×1 · ESRGAN · Loganavter · MIT
+- [ArtClarity](https://openmodeldb.info/models/1x-ArtClarity) ×1 · ESRGAN · DinJerr · WTFPL
+- [Artifacts BC1 Free alsa](https://openmodeldb.info/models/1x-artifacts-bc1-free-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [Artifacts Dithering alsa](https://openmodeldb.info/models/1x-artifacts-dithering-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [AzuMPEG](https://openmodeldb.info/models/1x-AzuMPEG) ×1 · SPAN · EzoGaming · CC0-1.0
+- [BaldrickVHSFix V0.2](https://openmodeldb.info/models/1x-BaldrickVHSFixV0-2) ×1 · ESRGAN · NimRodZorg · CC-BY-NC-SA-4.0
+- [Bandage Smooth](https://openmodeldb.info/models/1x-Bandage-Smooth) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [BC1 Smooth 2](https://openmodeldb.info/models/1x-BC1-smooth2) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [BCGone Detailed](https://openmodeldb.info/models/1x-BCGone-Detailed) ×1 · ESRGAN · Mutin Choler · no licence stated
+- [BCGone Detailed V2 40-60](https://openmodeldb.info/models/1x-BCGone-DetailedV2-40-60) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [BCGone Smooth](https://openmodeldb.info/models/1x-BCGone-Smooth) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [Bendel\_Halftone](https://openmodeldb.info/models/1x-Bendel-Halftone) ×1 · SwinIR · Bendel · CC-BY-4.0
+- [BleedOut Compact](https://openmodeldb.info/models/1x-BleedOut-Compact) ×1 · Compact · Zarxrax · WTFPL
+- [Book Compact](https://openmodeldb.info/models/1x-Book-Compact) ×1 · Compact · asterixcool · CC-BY-SA-4.0
+- [BroadcastToStudio Compact](https://openmodeldb.info/models/1x-BroadcastToStudio-Compact) ×1 · Compact · Kim2091 · CC-BY-NC-SA-4.0
+- [BroadcastToStudio Lite](https://openmodeldb.info/models/1x-BroadcastToStudioLite) ×1 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [BroadcastToStudio\_SPAN](https://openmodeldb.info/models/1x-BroadcastToStudio-SPAN) ×1 · SPAN · Kim2091 · CC-BY-NC-SA-4.0
+- [BS\_Colorizer/Vapourizer](https://openmodeldb.info/models/1x-BS-Colorizer) ×1 · ESRGAN · BlackScout · GPL-3.0
+- [BSChroma](https://openmodeldb.info/models/1x-BSChroma) ×1 · ESRGAN · BlackScout · GPL-3.0
+- [BSLuma](https://openmodeldb.info/models/1x-BSLuma) ×1 · ESRGAN · BlackScout · GPL-3.0
+- [cinepak](https://openmodeldb.info/models/1x-cinepak) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Debandurh\_FS Ultra-lite](https://openmodeldb.info/models/1x-Debandurh-FS-Ultra-lite) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [DeBink Lite](https://openmodeldb.info/models/1x-DeBink-Lite) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [DeBink v4](https://openmodeldb.info/models/1x-DeBink-v4) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [DeBink v5](https://openmodeldb.info/models/1x-DeBink-v5) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [DeBink v6](https://openmodeldb.info/models/1x-DeBink-v6) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [DeBLR](https://openmodeldb.info/models/1x-DeBLR) ×1 · ESRGAN · BlackScout · no licence stated
+- [DEDXT](https://openmodeldb.info/models/1x-DEDXT) ×1 · ESRGAN · CF2lter · WTFPL
+- [DeEdge](https://openmodeldb.info/models/1x-DeEdge) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [Dehalo\_v1\_Compact](https://openmodeldb.info/models/1x-Dehalo-v1-Compact) ×1 · Compact · Zarxrax · WTFPL
+- [DeJpeg Fatality PlusULTRA!](https://openmodeldb.info/models/1x-DeJpeg-Fatality-PlusULTRA) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [DeJPG\_OmniSR](https://openmodeldb.info/models/1x-DeJPG-OmniSR) ×1 · OmniSR · Helaman · CC-BY-4.0
+- [DeJPG\_SRFormer\_light](https://openmodeldb.info/models/1x-DeJPG-SRFormer-light) ×1 · SRFormer · Helaman · CC-BY-4.0
+- [DEPVR](https://openmodeldb.info/models/1x-DEPVR) ×1 · ESRGAN · CF2lter · CC-BY-NC-SA-4.0
+- [DEPVR Artifact](https://openmodeldb.info/models/1x-DEPVR-Artifact) ×1 · ESRGAN · CF2lter · CC-BY-NC-SA-4.0
+- [DeRoqBeta-lite](https://openmodeldb.info/models/1x-DeRoqBeta-lite) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [DeSharpen](https://openmodeldb.info/models/1x-DeSharpen) ×1 · ESRGAN · Loinne · CC-BY-NC-SA-4.0
+- [DitherDeleter Smooth](https://openmodeldb.info/models/1x-DitherDeleterV2-Smooth) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [DitherDeleterV3 Smooth](https://openmodeldb.info/models/1x-DitherDeleterV3-Smooth) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [Dotzilla Compact](https://openmodeldb.info/models/1x-Dotzilla-Compact) ×1 · Compact · Zarxrax · WTFPL
+- [DoubleDetoon](https://openmodeldb.info/models/1x-DoubleDetoon) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [DXTDecompressor Source V3](https://openmodeldb.info/models/1x-DXTDecompressor-Source-V3) ×1 · ESRGAN · JosephtheKP · WTFPL
+- [DXTless SourceEngine](https://openmodeldb.info/models/1x-DXTless-SourceEngine) ×1 · ESRGAN · Xeller · WTFPL
+- [Epsilon-one compact](https://openmodeldb.info/models/1x-Epsilon-one-compact) ×1 · Compact · evA-01 · CC-BY-NC-SA-4.0
+- [ExposureCorrection compact](https://openmodeldb.info/models/1x-ExposureCorrection-compact) ×1 · Compact · Helaman · CC-BY-4.0
+- [Fatality DeBlur](https://openmodeldb.info/models/1x-Fatality-DeBlur) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [Film-Degrainer\_1-000](https://openmodeldb.info/models/1x-Film-Degrainer-1-000) ×1 · ESRGAN · Tika · CC0-1.0
+- [Filmify4K v2](https://openmodeldb.info/models/1x-Filmify4K-v2) ×1 · ESRGAN · Muf · CC0-1.0
+- [Focus](https://openmodeldb.info/models/1x-Focus) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Focus Moderate](https://openmodeldb.info/models/1x-Focus-Moderate) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Frankenfixer\_SRFormerLight](https://openmodeldb.info/models/1x-Frankenfixer-SRFormerLight) ×1 · SRFormer · Crustaceous D · CC-BY-SA-4.0
+- [FrankenMapGenerator-CX Lite](https://openmodeldb.info/models/1x-FrankenMapGenerator-CX-Lite) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [GainRESV3 (Aggro)](https://openmodeldb.info/models/1x-GainRESV3-Aggro) ×1 · ESRGAN · CF2lter · WTFPL
+- [GainRESV3 (Natural)](https://openmodeldb.info/models/1x-GainRESV3-Natural) ×1 · ESRGAN · CF2lter · WTFPL
+- [GainRESV3 (Passive)](https://openmodeldb.info/models/1x-GainRESV3-Passive) ×1 · ESRGAN · CF2lter · WTFPL
+- [GainRESV4](https://openmodeldb.info/models/1x-GainRESV4) ×1 · ESRGAN · CF2lter · CC-BY-NC-SA-4.0
+- [Ghibli Grain](https://openmodeldb.info/models/1x-Ghibli-Grain) ×1 · ESRGAN · nonogamester#3975 · CC-BY-NC-SA-4.0
+- [HurrDeblur SuperUltraCompact](https://openmodeldb.info/models/1x-HurrDeblur-SuperUltraCompact) ×1 · Compact · Zarxrax · WTFPL
+- [ISO denoise v1](https://openmodeldb.info/models/1x-ISO-denoise-v1) ×1 · ESRGAN · Alpha · WTFPL
+- [ISO denoise v2](https://openmodeldb.info/models/1x-ISO-denoise-v2) ×1 · ESRGAN · Alpha · WTFPL
+- [ITF SkinDiffDDS v1](https://openmodeldb.info/models/1x-ITF-SkinDiffDDS-v1) ×1 · ESRGAN · intheflesh#3116 · CC-BY-NC-4.0
+- [ITF SkinDiffDetail Lite v1](https://openmodeldb.info/models/1x-ITF-SkinDiffDetail-Lite-v1) ×1 · ESRGAN · intheflesh#3116 · CC-BY-NC-SA-4.0
+- [JPEGDestroyer](https://openmodeldb.info/models/1x-JPEGDestroyer) ×1 · ESRGAN · BlackScout · GPL-3.0
+- [JPG (00-20%)](https://openmodeldb.info/models/1x-JPG-00-20-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [JPG (00-20%)](https://openmodeldb.info/models/1x-JPG-00-20) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [JPG (20-40%)](https://openmodeldb.info/models/1x-JPG-20-40-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [JPG (20-40%)](https://openmodeldb.info/models/1x-JPG-20-40) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [JPG (40-60%)](https://openmodeldb.info/models/1x-JPG-40-60-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [JPG (40-60%)](https://openmodeldb.info/models/1x-JPG-40-60) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [JPG (60-80%)](https://openmodeldb.info/models/1x-JPG-60-80-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [JPG (60-80%)](https://openmodeldb.info/models/1x-JPG-60-80) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [JPG (80-100%)](https://openmodeldb.info/models/1x-JPG-80-100-alsa) ×1 · ESRGAN · Alsa · CC-BY-NC-SA-4.0
+- [JPG (80-100%)](https://openmodeldb.info/models/1x-JPG-80-100) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [KDM003 scans](https://openmodeldb.info/models/1x-KDM003-scans) ×1 · ESRGAN · BoxDrop · no licence stated
+- [Kim2091 DeJpeg v0](https://openmodeldb.info/models/1x-Kim2091-DeJpeg-v0) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [Loyaldk SharpKeroro](https://openmodeldb.info/models/1x-Loyaldk-SharpKeroro) ×1 · ESRGAN · ChaseMMD · CC-BY-NC-SA-4.0
+- [MangaJPEGHQ](https://openmodeldb.info/models/1x-MangaJPEGHQ) ×1 · ESRGAN · Bunzero++ · CC-BY-NC-SA-4.0
+- [MangaJPEGHQPlus](https://openmodeldb.info/models/1x-MangaJPEGHQPlus) ×1 · ESRGAN · Bunzero++ · CC-BY-NC-SA-4.0
+- [MangaJPEGLQ](https://openmodeldb.info/models/1x-MangaJPEGLQ) ×1 · ESRGAN · Bunzero++ · CC-BY-NC-SA-4.0
+- [MangaJPEGMQ](https://openmodeldb.info/models/1x-MangaJPEGMQ) ×1 · ESRGAN · Bunzero++ · CC-BY-NC-SA-4.0
+- [mdeblur](https://openmodeldb.info/models/1x-mdeblur) ×1 · ESRGAN · LyonHrt · no licence stated
+- [N64clean](https://openmodeldb.info/models/1x-N64clean) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [NES Composite to RGB](https://openmodeldb.info/models/1x-NES-Composite-2-RGB) ×1 · OmniSR · pokepress · MIT
+- [NES-Composite-2-RGB-Small](https://openmodeldb.info/models/1x-NES-Composite-2-RGB-Small) ×1 · Compact · pokepress · MIT
+- [NMKD h264Texturize](https://openmodeldb.info/models/1x-NMKD-h264Texturize) ×1 · ESRGAN · Nmkd · WTFPL
+- [NMKD Jaywreck3 (Lite)](https://openmodeldb.info/models/1x-NMKD-Jaywreck3-Lite) ×1 · ESRGAN · Nmkd · WTFPL
+- [NMKD Jaywreck3-Soft (Lite)](https://openmodeldb.info/models/1x-NMKD-Jaywreck3-Soft-Lite) ×1 · ESRGAN · Nmkd · WTFPL
+- [NMKD YandereInpaint](https://openmodeldb.info/models/1x-NMKD-YandereInpaint) ×1 · ESRGAN · Nmkd · no licence stated
+- [NoiseToner Poisson](https://openmodeldb.info/models/1x-NoiseToner-Poisson) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [NoiseToner Poisson Detailed](https://openmodeldb.info/models/1x-NoiseToner-Poisson-Detailed) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [NoiseToner Poisson Soft](https://openmodeldb.info/models/1x-NoiseToner-Poisson-Soft) ×1 · ESRGAN · Mutin Choler · no licence stated
+- [NoiseToner Uniform](https://openmodeldb.info/models/1x-NoiseToner-Uniform) ×1 · ESRGAN · Mutin Choler · WTFPL
+- [NoiseToner Uniform Detailed](https://openmodeldb.info/models/1x-NoiseToner-Uniform-Detailed) ×1 · ESRGAN · Mutin Choler · no licence stated
+- [NoiseToner Uniform Soft](https://openmodeldb.info/models/1x-NoiseToner-Uniform-Soft) ×1 · ESRGAN · Mutin Choler · no licence stated
+- [NormalMapGenerator-CX Lite](https://openmodeldb.info/models/1x-NormalMapGenerator-CX-Lite) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [Normals Generator General](https://openmodeldb.info/models/1x-normals-generator-general) ×1 · ESRGAN · LyonHrt · CC-BY-NC-SA-4.0
+- [OverExposureCorrection compact](https://openmodeldb.info/models/1x-OverExposureCorrection-compact) ×1 · Compact · Helaman · CC-BY-4.0
+- [PixelSharpen](https://openmodeldb.info/models/1x-PixelSharpen) ×1 · ESRGAN · DinJerr · CC-BY-NC-SA-4.0
+- [Plants](https://openmodeldb.info/models/1x-Plants) ×1 · ESRGAN · Muf · CC0-1.0
+- [RedImage10000](https://openmodeldb.info/models/1x-RedImage) ×1 · ESRGAN · 3majsie1995 · CC-BY-NC-4.0
+- [ReFocus Cleanly](https://openmodeldb.info/models/1x-ReFocus-Cleanly) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [ReFocus V3](https://openmodeldb.info/models/1x-ReFocus-V3) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [RoQ\_nRoll](https://openmodeldb.info/models/1x-RoQ-nRoll) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [SaiyaJin DeJpeg](https://openmodeldb.info/models/1x-SaiyaJin-DeJpeg) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [SBDV-DeJPEG Lite](https://openmodeldb.info/models/1x-SBDV-DeJPEG-Lite) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [SEGA Genesis Cleanup](https://openmodeldb.info/models/1x-SEGA-Genesis-Cleanup) ×1 · OmniSR · pokepress · MIT
+- [Sega Genesis Cleanup-Small](https://openmodeldb.info/models/1x-Sega-Genesis-Cleanup-Small) ×1 · Compact · pokepress · MIT
+- [SheeepIt!](https://openmodeldb.info/models/1x-SheeepIt) ×1 · ESRGAN · Kim2091 · CC-BY-NC-SA-4.0
+- [SPANGELION](https://openmodeldb.info/models/1x-SPANGELION) ×1 · SPAN · Crustaceous D · CC-BY-SA-4.0
+- [SPANGELION INTERPOLATED](https://openmodeldb.info/models/1x-SPANGELION-INTERPOLATED) ×1 · SPAN · Crustaceous D · CC-BY-SA-4.0
+- [SPANGELION SHARP](https://openmodeldb.info/models/1x-SPANGELION-SHARP) ×1 · SPAN · Crustaceous D · CC-BY-SA-4.0
+- [SpongeBC1 Lite](https://openmodeldb.info/models/1x-SpongeBC1-Lite) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [Spongebob De-Quantize](https://openmodeldb.info/models/1x-Spongebob-De-Quantize) ×1 · ESRGAN · Joey · CC-BY-NC-4.0
+- [SpongeColor Lite](https://openmodeldb.info/models/1x-SpongeColor-Lite) ×1 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [SS Anti Alias 9x](https://openmodeldb.info/models/1x-SS-Anti-Alias-9x) ×1 · ESRGAN · BlueAmulet · CC-BY-NC-4.0
+- [StarSample V2.0 Lite NS](https://openmodeldb.info/models/1x-StarSample-V2-Lite-NS) ×1 · SPAN · .derpy. · CC-BY-NC-SA-4.0
+- [StarSample V2.0 NS](https://openmodeldb.info/models/1x-StarSample-V2-NS) ×1 · ESRGAN · .derpy. · CC-BY-NC-SA-4.0
+- [Sudo Inpaint PartialConv2D](https://openmodeldb.info/models/1x-sudo-inpaint-PartialConv2D) ×1 · ESRGAN · sudo rm -rf / --no-preserve-root#8353 · CC-BY-NC-SA-4.0
+- [SuperScale](https://openmodeldb.info/models/1x-SuperScale) ×1 · SPAN · Kim2091 · CC-BY-NC-SA-4.0
+- [SuperScale\_Alt\_RPLKSR\_S](https://openmodeldb.info/models/1x-SuperScale-Alt-RPLKSR-S) ×1 · RealPLKSR · Kim2091 · CC-BY-NC-SA-4.0
+- [SuperScale\_RPLKSR\_S](https://openmodeldb.info/models/1x-SuperScale-RPLKSR-S) ×1 · RealPLKSR · Kim2091 · CC-BY-NC-SA-4.0
+- [SwatKats Compact](https://openmodeldb.info/models/1x-SwatKats-Compact) ×1 · Compact · Kim2091 · CC-BY-NC-SA-4.0
+- [SwatKats Lite](https://openmodeldb.info/models/1x-SwatKatsLite) ×1 · ESRGAN · SaurusX · CC-BY-NC-SA-4.0
+- [SwatKats\_SPAN](https://openmodeldb.info/models/1x-SwatKats-SPAN) ×1 · SPAN · Kim2091 · CC-BY-NC-SA-4.0
+- [ThePi7on Solidd Deborutify UltraLite](https://openmodeldb.info/models/1x-ThePi7on-Solidd-Deborutify-UltraLite) ×1 · ESRGAN · ThePi7on · CC-BY-NC-SA-4.0
+- [ToonVHS](https://openmodeldb.info/models/1x-ToonVHS) ×1 · ESRGAN · Redslam · CC-BY-NC-SA-4.0
+- [UnderExposureCorrection compact](https://openmodeldb.info/models/1x-UnderExposureCorrection-compact) ×1 · Compact · Helaman · CC-BY-4.0
+- [UnResize V3](https://openmodeldb.info/models/1x-UnResize-V3) ×1 · ESRGAN · Twittman · CC-BY-NC-SA-4.0
+- [UnResizeOnly\_RCAN](https://openmodeldb.info/models/1x-UnResizeOnly-RCAN) ×1 · RCAN · Kim2091 · CC-BY-NC-SA-4.0
+- [VHS-Sharpen](https://openmodeldb.info/models/1x-VHS-Sharpen) ×1 · ESRGAN · RTX 2080 ti hoarder · CC-BY-NC-SA-4.0
+- [Where On Earth-Deinterlace Fix-Large](https://openmodeldb.info/models/1x-WhereOnEarthDeintFixL) ×1 · OmniSR · pokepress · MIT
+- [Where On Earth-Deinterlace Fix-Small](https://openmodeldb.info/models/1x-WhereOnEarthDeintFixS) ×1 · Compact · pokepress · MIT
+- [wtp\_descreentone\_compact](https://openmodeldb.info/models/1x-wtp-descreentone-compact) ×1 · Compact · umzi.x.dead · no licence stated
+
+### For training (raw) (60)
+
+- [003\_ATD\_SRx4\_finetune](https://openmodeldb.info/models/4x-003-ATD-SRx4-finetune) ×4 · ATD · LehengZhang · Apache-2.0
+- [16x PSNR Pretrained Model](https://openmodeldb.info/models/16x-PSNR) ×16 · ESRGAN · BlueAmulet · Apache-2.0
+- [16xESRGAN](https://openmodeldb.info/models/16x-ESRGAN) ×16 · ESRGAN · victorca25 · Apache-2.0
+- [1x PSNR Pretrained Model](https://openmodeldb.info/models/1x-PSNR) ×1 · ESRGAN · BlueAmulet · Apache-2.0
+- [1x-span\_anime\_pretrain](https://openmodeldb.info/models/1x-span-anime-pretrain) ×1 · SPAN · Kim2091 · CC0-1.0
+- [1xESRGAN](https://openmodeldb.info/models/1x-ESRGAN) ×1 · ESRGAN · victorca25 · Apache-2.0
+- [2x PSNR Pretrained Model](https://openmodeldb.info/models/2x-PSNR) ×2 · ESRGAN · BlueAmulet · Apache-2.0
+- [2x-span\_anime\_pretrain](https://openmodeldb.info/models/2x-span-anime-pretrain) ×2 · SPAN · Kim2091 · no licence stated
+- [2xESRGAN](https://openmodeldb.info/models/2x-ESRGAN) ×2 · ESRGAN · victorca25 · Apache-2.0
+- [4x PSNR Pretrained Model](https://openmodeldb.info/models/4x-PSNR) ×4 · ESRGAN · BlueAmulet · Apache-2.0
+- [4x-DAT2\_mssim\_Pretrain](https://openmodeldb.info/models/4x-DAT2-mssim-Pretrain) ×4 · DAT · Kim2091 · CC0-1.0
+- [4x-RealPLKSR\_dysample\_pretrain](https://openmodeldb.info/models/4x-RealPLKSR-dysample-pretrain) ×4 · RealPLKSR_dysample · Kim2091 · CC0-1.0
+- [4x-RealPLKSR\_Pretrain\_V4](https://openmodeldb.info/models/4x-RealPLKSR-Pretrain-V4) ×4 · RealPLKSR · Kim2091 · CC0-1.0
+- [4x-SwinIR-M\_Pretrain](https://openmodeldb.info/models/4x-SwinIR-M-Pretrain) ×4 · SwinIR · Kim2091 · CC0-1.0
+- [4x-SwinIR-S\_Pretrain](https://openmodeldb.info/models/4x-SwinIR-S-Pretrain) ×4 · SwinIR · Kim2091 · CC0-1.0
+- [4x\_realplksr\_gan\_pretrain](https://openmodeldb.info/models/4x-realplksr-gan-pretrain) ×4 · RealPLKSR · musl · CC0-1.0
+- [4x\_realplksr\_mssim\_pretrain](https://openmodeldb.info/models/4x-realplksr-mssim-pretrain) ×4 · RealPLKSR · musl · CC0-1.0
+- [4xESRGAN](https://openmodeldb.info/models/4x-ESRGAN) ×4 · ESRGAN · xinntao · Apache-2.0
+- [4xmssim\_drct-l\_pretrain](https://openmodeldb.info/models/4x-mssim-drct-l-pretrain) ×4 · DRCT · Helaman · CC-BY-4.0
+- [4xmssim\_drct-s\_pretrain](https://openmodeldb.info/models/4x-mssim-drct-s-pretrain) ×4 · DRCT · Helaman · CC-BY-4.0
+- [4xmssim\_drct\_pretrain](https://openmodeldb.info/models/4x-mssim-drct-pretrain) ×4 · DRCT · Helaman · CC-BY-4.0
+- [4xmssim\_hma\_pretrains](https://openmodeldb.info/models/4x-mssim-hma-pretrains) ×4 · HMA · Helaman · CC-BY-4.0
+- [4xmssim\_mosr\_pretrain](https://openmodeldb.info/models/4x-mssim-mosr-pretrain) ×4 · MoSR · Helaman · CC-BY-4.0
+- [4xmssim\_realplksr\_dysample\_pretrain](https://openmodeldb.info/models/4x-mssim-realplksr-dysample-pretrain) ×4 · RealPLKSR · Helaman · CC-BY-4.0
+- [4xmssim\_span\_pretrain](https://openmodeldb.info/models/4x-mssim-span-pretrain) ×4 · SPAN · Helaman · CC-BY-4.0
+- [4xpix\_span\_pretrain](https://openmodeldb.info/models/4x-pix-span-pretrain) ×4 · SPAN · Helaman · CC-BY-4.0
+- [8x PSNR Pretrained Model](https://openmodeldb.info/models/8x-PSNR) ×8 · ESRGAN · BlueAmulet · Apache-2.0
+- [8xESRGAN](https://openmodeldb.info/models/8x-ESRGAN) ×8 · ESRGAN · victorca25 · Apache-2.0
+- [Compact Pretrain](https://openmodeldb.info/models/1x-Compact-Pretrain) ×1 · Compact · Zarxrax · WTFPL
+- [Compact Pretrain](https://openmodeldb.info/models/2x-Compact-Pretrain) ×2 · Compact · Zarxrax · WTFPL
+- [Compact Pretrain](https://openmodeldb.info/models/4x-Compact-Pretrain) ×4 · Compact · Zarxrax · WTFPL
+- [craft pretrain](https://openmodeldb.info/models/4x-craft-pretrain) ×4 · CRAFT · musl · CC0-1.0
+- [cugan\_pretrain](https://openmodeldb.info/models/4x-cugan-pretrain) ×4 · Real-CUGAN · musl · CC0-1.0
+- [DAT\_2\_X2](https://openmodeldb.info/models/2x-DAT-2) ×2 · DAT · Zheng Chen · Apache-2.0
+- [DAT\_2\_X3](https://openmodeldb.info/models/3x-DAT-2) ×3 · DAT · Zheng Chen · Apache-2.0
+- [DAT\_2\_x4](https://openmodeldb.info/models/4x-DAT-2) ×4 · DAT · Zheng Chen · Apache-2.0
+- [dctlsa\_pretrained](https://openmodeldb.info/models/4x-dctlsa-pretrained) ×4 · DCTLSA · musl · CC0-1.0
+- [ditn\_w16\_pretrain](https://openmodeldb.info/models/4x-ditn-w16-pretrain) ×4 · DITN · musl · CC0-1.0
+- [DRCT-L\_X4](https://openmodeldb.info/models/4x-DRCT-L) ×4 · DRCT · ming053l · MIT
+- [FrankendataPretainer\_SRFormer](https://openmodeldb.info/models/4x-FrankendataPretainer-SRFormer) ×4 · SRFormer · Crustaceous D · CC-BY-SA-4.0
+- [RGT x4](https://openmodeldb.info/models/4x-RGT) ×4 · RGT · Zheng Chen · Apache-2.0
+- [RGT\_S](https://openmodeldb.info/models/4x-RGT-S) ×4 · RGT · Zheng Chen · Apache-2.0
+- [RRDB-G\_ResNet-D (Both G and D)](https://openmodeldb.info/models/4x-RRDB-G-ResNet-D) ×4 · ESRGAN · Joey · CC-BY-NC-SA-4.0
+- [SBS11 RRDB](https://openmodeldb.info/models/2x-SBS11-RRDB) ×2 · SOFVSR · Joey · CC-BY-NC-SA-4.0
+- [SOFVSR\_REDS\_F3 V1](https://openmodeldb.info/models/4x-SOFVSR-REDS-F3-V1) ×4 · SOFVSR · Sunseille · WTFPL
+- [span\_pretrain](https://openmodeldb.info/models/4x-span-pretrain) ×4 · SPAN · musl · CC0-1.0
+- [spanx2\_ch48](https://openmodeldb.info/models/2x-spanx2-ch48) ×2 · SPAN · hongyuanyu · Apache-2.0
+- [spanx4\_ch48](https://openmodeldb.info/models/4x-spanx4-ch48) ×4 · SPAN · hongyuanyu · Apache-2.0
+- [SRFormer\_SRx4\_DF2K](https://openmodeldb.info/models/4x-SRFormer-SRx4-DF2K) ×4 · SRFormer · HVision-NKU · Apache-2.0
+- [SRFormerLight\_SRx2\_DIV2K](https://openmodeldb.info/models/2x-SRFormerLight-SRx2-DIV2K) ×2 · SRFormer · HVision-NKU · Apache-2.0
+- [SuperUltraCompact Pretrain](https://openmodeldb.info/models/1x-SuperUltraCompact-Pretrain) ×1 · Compact · Zarxrax · WTFPL
+- [SuperUltraCompact Pretrain](https://openmodeldb.info/models/2x-SuperUltraCompact-Pretrain) ×2 · Compact · Zarxrax · WTFPL
+- [Swift-SRGAN 2x](https://openmodeldb.info/models/2x-Swift-SRGAN) ×2 · Swift-SRGAN · Koushik Sivarama Krishnan · CC0-1.0
+- [Swift-SRGAN 4x](https://openmodeldb.info/models/4x-Swift-SRGAN) ×4 · Swift-SRGAN · Koushik Sivarama Krishnan · CC0-1.0
+- [UltraCompact Pretrain](https://openmodeldb.info/models/1x-UltraCompact-Pretrain) ×1 · Compact · Zarxrax · WTFPL
+- [UltraCompact Pretrain](https://openmodeldb.info/models/2x-UltraCompact-Pretrain) ×2 · Compact · Zarxrax · WTFPL
+- [Video TSSM](https://openmodeldb.info/models/3x-Video-TSSM) ×3 · SOFVSR · Joey · CC-BY-NC-SA-4.0
+- [Video TSSM RRDB](https://openmodeldb.info/models/3x-Video-TSSM-RRDB) ×3 · SOFVSR · Joey · CC-BY-NC-SA-4.0
+- [video\_G](https://openmodeldb.info/models/4x-video-G) ×4 · SOFVSR · victorca25 · no licence stated
+- [wtp manga cover pretrained](https://openmodeldb.info/models/2x-wtp-manga-cover-pretrained) ×2 · Real-CUGAN · umzi.x.dead · no licence stated

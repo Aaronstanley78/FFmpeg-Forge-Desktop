@@ -8,7 +8,7 @@ It reflects the security review made for version 3.0.1.2.
 
 - It converts files with FFmpeg and FFprobe (started directly with an argument list, never through a shell).
 - It runs its optional helpers only when you use the matching feature: `ForgeRTX.exe` (NVIDIA RTX Video),
-  `ForgeOptiX.exe` (OptiX Denoiser), `dovi_tool.exe` (Dolby Vision), the Python helpers of the AI engines, Monkey's
+  `ForgeOptiX.exe` (OptiX Denoiser), `winky\ForgeWinky.exe` (WinkyUpscaler 2), `dovi_tool.exe` (Dolby Vision), the Python helpers of the AI engines, Monkey's
   Audio `MAC.exe`, and Visual Enhancer's `VE_CLI.exe` if you point it to your own installation.
 - When you click an **Install …** button of an optional AI engine, it copies the matching plain-text script from the
   `installers` folder into that engine's folder and runs it in a visible console window. You can read these scripts
@@ -18,30 +18,32 @@ It reflects the security review made for version 3.0.1.2.
 
 ## What FFmpeg Forge never does
 
-- No telemetry, no analytics, no update check, no background network connection. The program itself (`FFmpegForge.exe`)
-  contains no network code at all: network access happens only inside the installer scripts and the Python helpers you
-  start, to download the components and models you asked for.
+- No telemetry, no analytics, no update check, no background network connection. Network access
+  happens only when you ask for something: an installer script, a model you choose (since 2027.0, `FFmpegForge.exe`
+  downloads the OpenModelDB and Stem Studio models itself), a stream, a video link, or the optional render nodes.
 - No collection or transmission of personal data. It does not read your user name, computer name, hardware identifiers,
   browser data or clipboard (it only writes to the clipboard when you click "Copy").
 - No autostart entries, no scheduled tasks, no services, no firewall or Defender changes. The registry is changed
-  only if you tick **Explorer right-click menu** (DESTINATION section): see below.
+  only if you tick **Explorer right-click menu** (OUTPUT page): see below.
 - No administrator rights: the manifest requests `asInvoker`, and the installers work in FFmpeg Forge's own folder.
 - No obfuscation, no packer (no UPX), no anti-debugging, no virtual-machine or sandbox detection, no encrypted strings,
   no code downloaded and executed by the program itself.
 
 ## Explorer right-click menu (optional, off by default)
 
-When you tick **Explorer right-click menu: "Convert with FFmpeg Forge"**, FFmpeg Forge adds, for your Windows account
+When you tick **Explorer right-click menu**, FFmpeg Forge adds, for your Windows account
 only (no administrator rights):
 
 - `HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.<extension>\shell\FFmpegForge.Convert` for each video,
   audio and image extension FFmpeg Forge reads (the menu entry and its icon);
-- `HKEY_CURRENT_USER\Software\Classes\FFmpegForge.QuickConvert.Video`, `.Image` (3.0.1.5: no audio menu) and their
-  `FFmpegForge.QuickConvert.*` sub-containers (the preset submenus,
-  which start `FFmpegForge.exe --quick <preset> "<file>"`).
+- `HKEY_CURRENT_USER\Software\Classes\FFmpegForge.QuickConvert.Video`, `.Image` and `.Audio` (the entries of the
+  menu, which start `FFmpegForge.exe` with the selected file).
 
-Unticking the option, choosing **Uninstall** at the bottom of the menu, or running `FFmpegForge.exe --unregister-shell`
-removes exactly these keys. Before a conversion, the menu runs a tiny local FFmpeg test encode to find the GPU encoder
+It also writes the icons of the menu into `Settings/menu`, and your last choice of each kind into `Settings/explorer.ini`
+("Same as last time").
+
+Unticking the option or running `FFmpegForge.exe --unregister-shell`
+removes exactly these keys and the icons. Before a conversion, FFmpeg Forge runs a tiny local FFmpeg test encode to find the GPU encoder
 (NVENC, AMF, Quick Sync or Vulkan Video); nothing is sent over the network. The menu starts a
 small progress window that converts the selected files next to the originals, never over them; the copies started by
 Explorer for each selected file hand their file to the first one through a local named pipe (no network).
@@ -71,6 +73,8 @@ Nothing of this leaves your computer.
 | github.com (source archives) | VOSR, WanGP, SeedVR2, RelayVSR, kandinsky-6-sr; 4.2: BiRefNet, SAM 2, ProPainter | pinned to a commit |
 | download.openmmlab.com | 4.2: BasicVSR++ and RealBasicVSR weights (AI Models) | SHA-256 prefix published in the file name checked |
 | download.pytorch.org, pypi.org | PyTorch and Python packages | official indexes, HTTPS |
+| github.com, huggingface.co, drive.google.com, mega.nz, mediafire.com, pcloud, OneDrive, dropbox.com, objectstorage.us-phoenix-1.oraclecloud.com | 2027.0: the OpenModelDB model you choose, from the addresses its author gave | size and SHA-256 of the OpenModelDB catalogue checked |
+| github.com (nomadkaraoke/python-audio-separator, ZFTurbo/Music-Source-Separation-Training) | 2027.0: the Stem Studio models | SHA-256 checked |
 | huggingface.co | AI model weights | HTTPS; RelayVSR and Kandinsky VSR 2.0 pinned to a commit |
 | iptv-org.github.io | Forge Player, Online TV and radio > TV channels: the public channel lists of the iptv-org project, only when you click Load | HTTPS; the streams themselves come from each broadcaster |
 | all.api.radio-browser.info | Forge Player, Online TV and radio > Web radio: the station search of the radio-browser.info community directory, only when you click Search (sends the name, country and genre typed) | HTTPS |
@@ -93,11 +97,22 @@ Downloads use `curl.exe` and `tar.exe`, both built into Windows 10 (1803+) and 1
 | File | Origin | SHA-256 | Verified |
 | --- | --- | --- | --- |
 | `FFmpegForge.exe` | this source code, `Source/build.sh` (Roslyn 4.8, deterministic) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
-| `ForgeDownloader.exe` | this source code, `Source/downloader` + `Source/build.sh` (Roslyn, deterministic; references FFmpegForge.exe) | `38a039b08fe24362630d87336254e6010b11e1ad670babce6a67d13687c2a4c8` | rebuilt: byte-identical |
+| `ForgeDownloader.exe` | this source code, `Source/downloader` + `Source/build.sh` (Roslyn, deterministic; references FFmpegForge.exe) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
 | `bin/forge-engine.exe` (x64) | this source code, `Source/engine` (Rust, no crates), `Source/engine/build_engine.sh x64`: rustc 1.97.0 with the standard library built from its source, mingw-w64 GCC 13 | `ca1f1354e6a4e0dfb3626fd004a6d4213d142ae3f39164d59333403384fd46dc` | rebuilt twice: byte-identical (path prefixes mapped out, PE time stamp 0) |
 | `bin/forge-engine.exe` (ARM64 package) | same source, `build_engine.sh arm64`: rustc 1.97.0, llvm-mingw 20261020 (static libunwind) | `1be865d79b1a71b437ad6a604e0d68345dbed7b3c4e9474403c8392cd00335af` | rebuilt twice: byte-identical |
 | `ForgeRTX.exe` | `Source/rtxhelper/ForgeRTX.c`, `Source/build-helpers.sh` (MinGW-w64) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
 | `ForgeOptiX.exe` | `Source/optixhelper/ForgeOptiX.cpp` + NVIDIA OptiX SDK headers (github.com/NVIDIA/optix-dev) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
+| `winky/ForgeWinky.exe` | `Source/winkyhelper/ForgeWinky.cpp`, `Source/build-winky.sh win` (Zig 0.17.1) | see `SHA256SUMS.txt` | rebuilt: byte-identical |
+| `winky/WinkyUpscaler2-Detailed_x4_dynamic.onnx` | github.com/zyromay/WinkyUpscaler-2, folder `weights` | `e971b4d5b189054df60dd7ee37850a4f6739a61c091d8418158fdd240eaf86cf` | identical to the hash published by the author |
+| `winky/WinkyUpscaler2-Fast_x4_dynamic.onnx` | same | `cb4e1763405fd6eab7cefb734814badb68733643ee656f69d7791e03a8a79479` | identical |
+| `steppe/steppe.safetensors` | tensors of `ayvae_2d.safetensors` and `steppe_ayvae_recursive_100M_1step.safetensors`, huggingface.co/TensorForger | `eb9428abeb239cc4bb9907f0a5cd2cebdf071f4ad5b8cbcb75a3ae4aaf96efae` | compared byte for byte with the two files |
+| `steppe/steppe_x2.onnx`, `steppe/steppe_x4.onnx` | written by `Source/steppehelper/export_steppe.py`, no weights | `1ff3877d8ed508784b4eed288545953ae53db25f0dd49b38a6ea2b42d5395375`, `26ca953c5abd6ef5307465faa7601cbde947a39651085cd1f53f70d95702699f` | same result as the official code away from the borders |
+| `mirnet/MIRNetv2-SR_x2.onnx` | weights of the release v1.0.0 of github.com/swz30/MIRNetv2, converted by `Source/mirnethelper/export_mirnet.py` | `d29686af695a0bef8fe3eb9fc450592d1ae96086a06efe5e85aa76221cff6f0b` | compared with the original network on real pictures |
+| `mirnet/MIRNetv2-SR_x3.onnx` | weights of the release v1.0.0 of github.com/swz30/MIRNetv2, converted by `Source/mirnethelper/export_mirnet.py` | `ac6ffd87a0003204796c74db0433a9c7bd0082e785718aa5604e27bb7f13ecf5` | compared with the original network on real pictures |
+| `mirnet/MIRNetv2-SR_x4.onnx` | weights of the release v1.0.0 of github.com/swz30/MIRNetv2, converted by `Source/mirnethelper/export_mirnet.py` | `93d77941702fec0699e5f6ffcd38968a54067948c1539950cb101aa4070ee876` | compared with the original network on real pictures |
+| `mirnet/MIRNetv2-Denoise.onnx` | weights of the release v1.0.0 of github.com/swz30/MIRNetv2, converted by `Source/mirnethelper/export_mirnet.py` | `3005b8ce2a830fcb92a75374aaf2944d9ef48eface3b74149efc658035fc9f0d` | compared with the original network on real pictures |
+| `winky/onnxruntime.dll`, `winky/DirectML.dll` | Microsoft, npm package `onnxruntime-node` 1.24.3 | `4bc168111012971ae1ffef36c1f29c06b026d17e9063bd17f6390359fbe32a84`, `aba1999d6f7af246fc032105a6498722eb4af8a70f04c7441b7608e17deec72f` | files unchanged |
+| `winky/msvcp140*.dll`, `winky/vcruntime140*.dll` | Microsoft Visual C++ runtime 14.51, PyPI package `msvc-runtime` | see `SHA256SUMS.txt` | files unchanged, signed by Microsoft |
 | `bin/ffmpeg.exe` | FFmpeg 9.1 full build by Gyan Doshi (gyan.dev), GPL v3 | `3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf` | identical to the official release `GyanD/codexffmpeg` 9.1 `ffmpeg-9.1-full_build.zip` (package SHA-256 `f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48`) |
 | `bin/ffprobe.exe` | same release | `ff181a5b52664aae7a9f673c3a718440706b33511e8a3e38064ff4f21f1a7bed` | identical |
 | `bin/ffplay.exe` | same release | `35fa7c57b0c9e7fe64991f70dff52c5a273fce47d0fc329e7820362108590700` | identical |
@@ -258,3 +273,32 @@ Please open an issue on the project's repository (without exploit details), or c
   when you click Install.
 - **Projects:** a `.forgeproject` is JSON (file paths, times, effect names and amounts). Effects are looked up by name in a fixed
   list: a project cannot contain an FFmpeg command.
+- **AI engines:** their downloads (uv cache) and their Python are shared in `AI-Shared`. The caches left in the engine folders by
+  earlier versions are moved there. "Store identical files once" replaces a file with a hard link only when its size and its
+  SHA-256 are the same, and only in the Python environments made by FFmpeg Forge.
+- **Start:** the answers of `ffmpeg.exe` to `-version`, `-encoders` and `-filters` are kept in `Settings/ffmpeg-*.cache` until
+  `ffmpeg.exe` changes. `Settings/startup` holds the .NET start-up profile (names of the methods to compile first, no user data).
+- **Explorer menu:** same per-user registry keys, rewritten once for the new entries (5.0). There is no "Uninstall" entry any
+  more: untick the option on the OUTPUT page.
+
+## 5.1
+
+- **WinkyUpscaler 2:** `winky\ForgeWinky.exe` reads raw frames from FFmpeg on its standard input and writes raw frames on its
+  standard output. It opens only the files of its folder and `Settings/winky-gpu.txt` (names and driver versions of the graphics
+  cards that passed the check). It makes no network connection.
+- **Steppe 2.1 and MIRNet-v2:** the same `ForgeWinky.exe` with the files of the `steppe` and `mirnet` folders.
+- **LTX 2.5 CQ Enhancer:** runs `forge_ltx_cq.py` in the WanGP environment. The LoRA comes from huggingface.co/CQdesign at the first use and is
+  used only if its SHA-256 is `bc092447...b730` (videos) or `c62abb5e...ee96` (pictures), see `src/CqEnhancer.cs`. Temporary files stay in
+  the `cq-temp` folder of WanGP and are deleted after each conversion.
+- **ONNX Runtime:** the version is 1.24.3 on purpose (1.23.2 on macOS). Newer official builds contain a module that sends usage data
+  to Microsoft over the network. The Windows builds can also write usage events for Windows itself (ETW): ForgeWinky turns them off.
+- The libraries are loaded from the `winky` folder, by full path.
+
+## 2027.0
+
+- **OpenModelDB:** the catalogue is inside the program (`Source/openmodeldb/openmodeldb.json`), so browsing it uses no network. A
+  model is downloaded only when you choose it, and kept only if its size and SHA-256 are those of the catalogue. No password or
+  account is used. "Download in the browser" opens the page of the model, then looks in your Downloads folder for a file with the
+  expected size and SHA-256; nothing else there is changed.
+- **Stem Studio:** the models are checked the same way. The temporary sound files are deleted when the window closes.
+- **Model files** (`.pth`, `.ckpt`) are read by a restricted loader that accepts numbers and names, not programs.
